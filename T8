@@ -1,0 +1,100 @@
+# Tema 8. Torsión en secciones circulares
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 8 (22 págs.).
+
+## Índice
+
+- [8.1 Introducción. Análisis de tensiones](#8-1)
+- [8.2 Análisis de deformaciones](#8-2)
+- [8.3 Transmisión de potencia](#8-3)
+- [8.4 Erratas detectadas y ejercicio propuesto](#8-4)
+
+---
+
+## 8.1 Introducción. Análisis de tensiones <a name="8-1"></a>
+
+En **torsión pura** solo actúa un momento torsor $M_t$ (o $T$) alrededor del eje longitudinal $x$ de una pieza de sección **circular maciza o hueca**:
+- Solo aparecen **tensiones tangenciales** ($\tau$) en la sección transversal; no aparecen tensiones normales.
+- Las secciones circulares se mantienen **planas** tras la deformación (no sufren alabeo).
+- *Si la sección no es circular*, se produce **alabeo** (la sección deja de ser plana).
+
+### Relaciones geométricas y constitutivas
+
+Sobre un elemento de longitud $dx$ y radio $r$, el punto $b$ gira un ángulo diferencial de torsión $d\varphi$ hasta $b'$, produciendo una distorsión angular $\gamma$:
+
+$$bb' = r\cdot d\varphi = \gamma\cdot dx \implies \gamma = r\frac{d\varphi}{dx}$$
+
+*(El ángulo $\beta$ de un sector circular de la sección permanece constante porque la sección no se deforma en su plano.)*
+
+Con la **Ley de Hooke para cortadura**:
+
+$$\tau = G\cdot\gamma = G\left(r\frac{d\varphi}{dx}\right)$$
+
+**Módulo de elasticidad transversal ($G$):**
+
+$$G = \frac{E}{2(1 + \nu)}$$
+
+*(Ver errata de signo en pág. 9 en el apartado 8.4.)*
+
+### Momento polar de inercia ($I_0$)
+
+$$I_0 = I_x + I_y = \int_A (x^2 + y^2)\,dA = \int_A r^2\,dA$$
+
+- Sección circular **maciza** (diámetro $D$, radio $R$): $I_0 = \dfrac{\pi D^4}{32} = \dfrac{\pi R^4}{2}$.
+- Sección circular **hueca** ($D_e, D_i$): $I_0 = \dfrac{\pi (D_e^4 - D_i^4)}{32}$.
+
+### Fórmula de Coulomb (tensiones tangenciales por torsión)
+
+Integrando el par de las fuerzas elementales $dF = \tau\,dA$:
+
+$$M_t = \int_A \tau r\,dA = G\left(\frac{d\varphi}{dx}\right)\int_A r^2\,dA = G\left(\frac{d\varphi}{dx}\right)I_0$$
+
+Sustituyendo $G\dfrac{d\varphi}{dx} = \dfrac{\tau}{r}$:
+
+$$\tau = \frac{M_t\cdot r}{I_0}$$
+
+- Distribución **lineal** con la distancia radial $r$:
+  - En el centro ($r = 0$): $\tau_{\min} = 0$.
+  - En la superficie exterior ($r = R$): $\tau_{\max} = \dfrac{M_t\cdot R}{I_0}$.
+
+---
+
+## 8.2 Análisis de deformaciones <a name="8-2"></a>
+
+De $\dfrac{M_t\cdot r}{I_0} = G\left(r\dfrac{d\varphi}{dx}\right)$ se despeja el ángulo de torsión diferencial (en **radianes**):
+
+$$d\varphi = \frac{M_t\cdot dx}{G\cdot I_0}$$
+
+Integrando entre dos secciones $A$ y $B$:
+
+$$\varphi_{A/B} = \int_A^B \frac{M_t(x)\,dx}{G\cdot I_0(x)} \qquad (\text{rad})$$
+
+Para un tramo de longitud $L$ con $M_t$, $G$ e $I_0$ constantes (la variación de $\varphi$ es **lineal**, análogo a $\delta = \frac{PL}{AE}$ en tracción-compresión):
+
+$$\varphi = \frac{M_t\cdot L}{G\cdot I_0} \qquad (\text{rad})$$
+
+*(La generatriz recta $AB$ pasa a ser una hélice $A'B$ tras la torsión.)*
+
+---
+
+## 8.3 Transmisión de potencia <a name="8-3"></a>
+
+*(Pendiente de transparencias específicas.)*
+
+---
+
+## 8.4 Erratas detectadas y ejercicio propuesto <a name="8-4"></a>
+
+### Erratas detectadas en el PDF
+
+- **Pág. 9 (grave):** escribe $G = \dfrac{E}{2(1 - \nu)}$; la relación elástica correcta es **$G = \dfrac{E}{2(1 + \nu)}$**.
+- **Pág. 17:** escribe $M_t = \int_A r^2\,dA$ en el título del recuadro; corresponde al momento polar **$I_0 = \int_A r^2\,dA$**.
+
+### Ejercicio propuesto (pág. 22)
+
+- **Poste empotrado con ménsula y polea ($r = 64\ \text{mm}$):** sección circular hueca de $65\ \text{mm}$ de diámetro y $2\ \text{mm}$ de espesor; carga $2200\ \text{N}$ en la polea (altura $530\ \text{mm}$, brazo horizontal $300\ \text{mm}$); $f_y = 235\ \text{MPa}$, $E = 200\ \text{GPa}$, $G = 80\ \text{GPa}$. Se pide:
+  - (a) Reacción en la sección $A$.
+  - (b) Puntos y valores de tensiones normales máximas de tracción y compresión.
+  - (c) Estado tensional del punto situado más a la derecha y criterio de Von Mises.
