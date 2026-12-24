@@ -1,0 +1,160 @@
+# Tema 6. Tracción-compresión
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 6 — Parte 1 (35 págs.: 6.1–6.4) y Parte 2 (41 págs.: indeterminación estática, térmica y problemas).
+
+## Índice
+
+- [6.1 Introducción](#6-1)
+- [6.2 Análisis de tensiones y deformaciones](#6-2)
+- [6.3 Aplicaciones a estructuras isostáticas e hiperestáticas](#6-3)
+- [6.4 Deformaciones de origen térmico](#6-4)
+- [6.5 Ejemplos resueltos y erratas detectadas](#6-5)
+- [6.6 Problemas propuestos en las transparencias](#6-6)
+
+---
+
+## 6.1 Introducción <a name="6-1"></a>
+
+En un elemento recto sometido exclusivamente a carga axial ($N \neq 0$, tracción o compresión simple):
+- Las secciones transversales **se mantienen planas** después de la deformación.
+- Todas las fibras longitudinales se alargan o acortan **por igual**.
+- **No se producen deformaciones angulares** (no existe cortadura en secciones rectas).
+
+---
+
+## 6.2 Análisis de tensiones y deformaciones <a name="6-2"></a>
+
+### Tensión normal y deformación lineal unitaria
+
+Con el esfuerzo axial $P = N = \int \sigma_x\,dA$ repartido uniformemente sobre el área transversal $A$:
+
+$$\sigma = \frac{P}{A}$$
+
+$$\varepsilon_x = \frac{d\delta}{dx} \qquad \varepsilon_{\text{media}} = \frac{\delta}{L}$$
+
+*(Nota: en un elemento bajo carga axial pura $\sigma_x \neq 0$, $\sigma_y = \sigma_z = 0$.)*
+
+### Ley de Hooke y alargamiento elástico
+
+En régimen elástico lineal ($\sigma = E\cdot\varepsilon$):
+
+$$\varepsilon_x = \frac{\sigma_x}{E} \implies d\delta = \frac{P(x)\cdot dx}{A(x)\cdot E}$$
+
+**Caso general (carga axial y/o sección variables):**
+
+$$\delta = \int_0^L \frac{P(x)\cdot dx}{A(x)\cdot E}$$
+
+**Caso de tramo homogéneo con $P$, $A$ y $E$ constantes:**
+
+$$\delta = \frac{P\cdot L}{A\cdot E}$$
+
+**Relación fuerza–desplazamiento (rigidez axial $k = AE/L$):**
+
+$$F = \frac{A\cdot E}{L}\cdot \Delta L \qquad \Delta L = \frac{L}{E\cdot A}\cdot F$$
+
+**Diagrama de desplazamientos (integración por tramos):**
+
+$$\delta_2 = \delta_1 + \int_1^2 \frac{P(x)}{A(x)\cdot E}\,dx = \delta_1 + \frac{\text{Área bajo diagrama axial}}{A\cdot E}$$
+
+*(Un cruce por cero en la gráfica $\delta(x)$ indica un punto interno que no se desplaza, al pasar de acortamiento a alargamiento.)*
+
+---
+
+## 6.3 Aplicaciones a estructuras isostáticas e hiperestáticas <a name="6-3"></a>
+
+### Estructuras isostáticas
+1. Calcular reacciones por equilibrio global.
+2. Obtener el diagrama de esfuerzo axial $N(x)$ por tramos ($+$ tracción, $-$ compresión).
+3. Calcular tensiones $\sigma_i = N_i/A_i$ en cada tramo.
+4. Acumular desplazamientos desde el apoyo fijo ($\delta = 0$).
+
+### Estructuras hiperestáticas (indeterminación estática)
+
+Cuando las ecuaciones de equilibrio no bastan para hallar todas las incógnitas, se aplica el **método de superposición + compatibilidad**:
+1. Sustituir las reacciones redundantes por cargas desconocidas.
+2. **Estado 1:** calcular fuerzas y deformaciones $\delta_L$ debidas solo a las cargas reales (eliminando el enlace redundante).
+3. **Estado 2:** calcular deformaciones $\delta_R$ debidas solo a la reacción redundante desconocida.
+4. Plantear la **ecuación de compatibilidad** (condición geométrica del desplazamiento):
+
+$$\delta = \delta_L + \delta_R = 0$$
+
+*(En barras rígidas apoyadas sobre varias bielas o postes deformables, la compatibilidad se obtiene por **semejanza de triángulos** o alineación de extremos, ej.: $\frac{\delta_A - \delta_E}{L_{AE}} = \frac{\delta_C - \delta_E}{L_{CE}}$.)*
+
+*(En barras con holgura inicial $\Delta$, la condición de compatibilidad es $\delta = \Delta$ una vez se produce el contacto.)*
+
+*(En piezas compuestas en paralelo con placa rígida, todas comparten la misma deformación $\delta_1 = \delta_2$ y las fuerzas suman $F_1 + F_2 = P$; la carga máxima admisible $P_{\max}$ es el **menor** valor entre los permitidos por cada material.)*
+
+---
+
+## 6.4 Deformaciones de origen térmico <a name="6-4"></a>
+
+Para un material homogéneo e isótropo sometido a una variación de temperatura $\Delta T$ (con coeficiente de dilatación térmica lineal $\alpha$):
+
+$$\delta_T = \alpha \cdot (\Delta T) \cdot L$$
+
+Si ambos extremos están **empotrados rígidamente** ($\delta = 0$), se superponen la dilatación libre $\delta_T$ y el acortamiento producido por la reacción redundante $P$:
+
+$$\delta = \delta_T + \delta_P = 0$$
+$$\alpha(\Delta T)L + \frac{PL}{AE} = 0$$
+$$P = -AE\alpha(\Delta T)$$
+$$\sigma = \frac{P}{A} = -E\alpha(\Delta T)$$
+
+*(Un aumento de temperatura $\Delta T > 0$ produce **compresión** si la dilatación está impedida; un enfriamiento $\Delta T < 0$ produce **tracción**.)*
+
+---
+
+## 6.5 Ejemplos resueltos y erratas detectadas <a name="6-5"></a>
+
+### Ejemplo A — Eje escalonado de acero $ABCD$ (Parte 1, págs. 7–17)
+- Datos: $E = 210\ \text{GPa}$, tramos de $0.1\ \text{m}$, diámetros $40\ \text{mm}$ ($AB$), $30\ \text{mm}$ ($BC$), $20\ \text{mm}$ ($CD$). Cargas: $2\times 40 = 80\ \text{kN}\ (\leftarrow)$ en $B$, $50\ \text{kN}\ (\rightarrow)$ en $C$, $10\ \text{kN}\ (\rightarrow)$ en $D$.
+- Reacción y axiles: $R_A = 20\ \text{kN}\ (\rightarrow)$; $N_{AB} = -20\ \text{kN}$ (C), $N_{BC} = +60\ \text{kN}$ (T), $N_{CD} = +10\ \text{kN}$ (T).
+- Áreas exactas: $A_{AB} = 1.2566\times 10^{-3}\ \text{m}^2$, $A_{BC} = 7.0686\times 10^{-4}\ \text{m}^2$, $A_{CD} = 3.1416\times 10^{-4}\ \text{m}^2$.
+- Desplazamientos exactos ($\delta_A = 0$):
+  - $\delta_B = -7.58\times 10^{-6}\ \text{m}$.
+  - $\delta_C = -7.58\times 10^{-6} + 4.042\times 10^{-5} = +3.284\times 10^{-5}\ \text{m}$.
+  - $\delta_D = +3.284\times 10^{-5} + 1.516\times 10^{-5} = +4.80\times 10^{-5}\ \text{m}$.
+- Puntos con desplazamiento nulo: **2** ($A$ y el punto interior de $BC$ donde $\delta(x)$ cruza $0$).
+- **Erratas en diapositivas (págs. 14–16):** etiquetan el punto $C$ como `4,80·10^-5 m` (que en realidad es $\delta_D$) y muestran `δ_D = 8,80·10^-5 m` al sumar erróneamente `5,51·10^-5 m` en el tramo $CD$.
+
+### Ejemplo B — Eje escalonado n.º 2 (Parte 1, págs. 18–19)
+- Cargas: $75\ \text{kN}\ (\leftarrow)$ en $B$, $100\ \text{kN}\ (\rightarrow)$ en $C$, $50\ \text{kN}\ (\leftarrow)$ en $D$.
+- Axiles: $N_{AB} = -25\ \text{kN}$, $N_{BC} = +50\ \text{kN}$, $N_{CD} = -50\ \text{kN}$.
+
+### Ejemplo C — Cilindro compuesto latón–aluminio (Parte 1, págs. 20–32)
+- Datos: $L = 350\ \text{mm}$ *(errata en págs. 27–28: texto dice `35 mm`)*, $d_{\text{lat}} = 25\ \text{mm}$, $d_{\text{ext,Al}} = 40\ \text{mm}$, $E_{\text{Al}} = 72\ \text{GPa}$, $E_{\text{lat}} = 100\ \text{GPa}$.
+- Equilibrio: $F_{\text{Al}} + F_{\text{lat}} = P$ *(errata pág. 21: escribe dos veces $F_{\text{Latón}}$)*.
+- Compatibilidad ($\delta_{\text{Al}} = \delta_{\text{lat}}$): $F_{\text{Al}} = \dfrac{E_{\text{Al}}A_{\text{Al}}}{E_{\text{lat}}A_{\text{lat}}}F_{\text{lat}}$.
+- Con áreas redondeadas de diapositiva ($A_{\text{lat}} = 0.00049\ \text{m}^2$, $A_{\text{Al}} = 0.00076\ \text{m}^2$): $F_{\text{lat}} = 0.472P$, $F_{\text{Al}} = 0.528P$.
+  - (a) Si $\varepsilon = 0.1\% = 0.001$: $P = 103.8\ \text{kN}$ *(valor exacto sin truncar áreas: $104.2\ \text{kN}$)*.
+  - (b) Con $\sigma_{\text{adm,Al}} = 80\ \text{MPa}$ y $\sigma_{\text{adm,lat}} = 120\ \text{MPa}$: por aluminio $P \le 115.15\ \text{kN}$; por latón $P \le 124.57\ \text{kN}$. Manda el aluminio: $P_{\max} = 115.15\ \text{kN}$ *(exacto: $115.8\ \text{kN}$)*.
+
+### Ejemplo D — Varillas acero–latón doblemente empotradas (Parte 2, págs. 2–22)
+- Acero ($AB = 180\ \text{mm}$, $BC = 120\ \text{mm}$, $d = 40\ \text{mm}$, $E_a = 200\ \text{GPa}$) y latón ($CD = 100\ \text{mm}$, $DE = 100\ \text{mm}$, $d = 30\ \text{mm}$, $E_l = 105\ \text{GPa}$); cargas $60\ \text{kN}\ (\rightarrow)$ en $B$ y $40\ \text{kN}\ (\rightarrow)$ en $D$.
+- Estado 1 (sin apoyo $E$): $R_{A1} = 100\ \text{kN}$, $\delta_{B1} = 7.17\times 10^{-5}\ \text{m}$, $\delta_{C1} = 9.08\times 10^{-5}\ \text{m}$, $\delta_{E1} = 1.44\times 10^{-4}\ \text{m}$.
+- Estado 2 (reacción $R_E$ de compresión) y compatibilidad $\delta_{E2} = -\delta_{E1}$:
+  $$R_E = 37.1\ \text{kN}\ (\leftarrow), \qquad R_A = 62.9\ \text{kN}\ (\leftarrow)$$
+- Esfuerzos finales: $N_{AB} = +62.9\ \text{kN}$ (T), $N_{BC} = N_{CD} = +2.9\ \text{kN}$ (T), $N_{DE} = -37.1\ \text{kN}$ (C).
+- Deflexión en $C$: $\delta_C = \delta_{C1} + \delta_{C2} = 9.08\times 10^{-5} - 4.42\times 10^{-5} = 4.66\times 10^{-5}\ \text{m}$ *(pág. 21 deja indicada $\delta_{C2} = -4.42\times 10^{-5}\ \text{m}$ sin sumar $\delta_{C1}$)*.
+
+### Ejemplo E — E 6.3 Viga rígida con 3 bielas de acero (Parte 2, págs. 24–30)
+- $A_{AB} = A_{EF} = 50\ \text{mm}^2$, $A_{CD} = 30\ \text{mm}^2$, $L = 0.5\ \text{m}$, carga $15\ \text{kN}\ (\downarrow)$ a $0.2\ \text{m}$ de $A$.
+- Equilibrio: $-15(0.2) + 0.4F_C + 0.8F_E = 0$ y $F_A + F_C + F_E = 15$ *(errata págs. 26 y 30: escribe `+ 16 · 0,6` en lugar de `+ 15 · 0,6`)*.
+- Compatibilidad geométrica ($\delta_C = \frac{\delta_A + \delta_E}{2}$): $0.3F_A - F_C + 0.3F_E = 0$.
+- Solución exacta: $F_A = 9.52\ \text{kN}$, $F_C = 3.46\ \text{kN}$, $F_E = 2.02\ \text{kN}$.
+
+---
+
+## 6.6 Problemas propuestos en las transparencias <a name="6-6"></a>
+
+1. **Viga rígida con 2 postes de madera y muelle (Parte 1, pág. 33):** $E = 11\ \text{GPa}$, $A = 800\ \text{mm}^2$, $L = 500\ \text{mm}$, muelle $k = 1.8\ \text{MN/m}$ con $L_0 = 520\ \text{mm}$, dos cargas de $60\ \text{kN}$.
+2. **Barra rígida $AB$ con holgura $\Delta = 4\ \text{mm}$ (Parte 2, págs. 31–32):** acero ($A = 300\ \text{mm}^2$, $E = 210\ \text{GPa}$, $L = 1.5\ \text{m}$) en $A$ ($0.6\ \text{m}$ de $O$) y aluminio ($A = 400\ \text{mm}^2$, $E = 70\ \text{GPa}$) en $B$ ($1.4\ \text{m}$ de $O$).
+3. **E 6.2 — Barra con holgura $0.2\ \text{mm}$ y efecto térmico (Parte 2, págs. 33–34):** acero $d = 10\ \text{mm}$, $E = 210\ \text{GPa}$, $\alpha = 12\times 10^{-6}\ ^{\circ}\text{C}^{-1}$, $T_0 = -10^{\circ}\text{C}$, $P = 20\ \text{kN}$, luego $T_f = 60^{\circ}\text{C}$.
+4. **Placa semicircular con 3 alambres (Parte 2, pág. 35):** $x = 0.729\ \text{m}$.
+5. **Tubos acero y aluminio en serie con placa $C$ (Parte 2, pág. 36):** $\sigma_{al} = 1600.0\ \text{psi}$ (C), $\sigma_{ace} = 9350.0\ \text{psi}$ (T).
+6. **Barra rígida $BD$ con cables $AC$ y $AD$ (Parte 2, pág. 37):** $T_{AC} = 1.294P$, $T_{AD} = 1.079P$, $\Delta_D = 8.089Pb/(EA)$.
+7. **Palancas rígidas $AC$ y $DE$ (Parte 2, pág. 38):** $\delta_{BG} = 0.75P/(AE)$, $\delta_{CD} = 0.167P/(AE)$.
+8. **Alambre $CD$ y holgura $1.5\ \text{mm}$ (Parte 2, pág. 39):** $x < 92.6\ \text{mm}$.
+9. **Barra rígida suspendida de 4 alambres (Parte 2, pág. 40):** $T_A = \frac{1}{10}P$, $T_B = \frac{1}{5}P$, $T_C = \frac{3}{10}P$, $T_D = \frac{2}{5}P$.
+10. **3 postes de aluminio con holgura $0.3\ \text{mm}$ (Parte 2, pág. 41):** $\sigma_A = 189.0\ \text{MPa}$, $\sigma_B = 21.4\ \text{MPa}$.
