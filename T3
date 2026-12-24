@@ -1,0 +1,229 @@
+# Tema 3. Fuerzas internas
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 3 — Parte 1 (60 págs.: 3.1 y 3.2) y Parte 2 (58 págs.: 3.3 y 3.4).
+
+## Índice
+
+- [3.1 Fuerzas internas en un elemento mecánico](#3-1)
+- [3.2 Particularización a sistema plano. Esfuerzos en vigas. Criterios de signos](#3-2)
+- [3.3 Leyes y diagramas de esfuerzos](#3-3)
+- [3.4 Relaciones entre carga, esfuerzo cortante y momento flector](#3-4)
+- [3.5 Ejemplos resueltos y erratas detectadas](#3-5)
+- [3.6 Ejercicios propuestos en las transparencias](#3-6)
+
+---
+
+## 3.1 Fuerzas internas en un elemento mecánico <a name="3-1"></a>
+
+Al realizar un corte imaginario en una sección transversal de un sólido en equilibrio, las fuerzas distribuidas internas que mantienen unidos ambos lados se reducen en el **centroide ($G$ o $C$)** de la sección a:
+- Una fuerza resultante: $\vec{R} = \sum \vec{F}_i$.
+- Un momento resultante: $\vec{M}_r = \sum \vec{M}_i$.
+
+Por la 3.ª ley de Newton (acción y reacción), las fuerzas internas en las dos caras enfrentadas del corte son iguales en módulo y de **sentido opuesto**:
+
+$$(\text{Lado izquierdo}) = -(\text{Lado derecho})$$
+
+*(Al elegir qué lado analizar para hallar los esfuerzos internos, conviene elegir **el lado con menos incógnitas**.)*
+
+### Descomposición en el espacio (3D) — Sección transversal
+
+Tomando el eje $x$ normal a la sección y los ejes $y, z$ contenidos en el plano de la sección:
+
+$$\begin{array}{|l|l|l|}
+\hline
+\textbf{Componente} & \textbf{Dirección} & \textbf{Esfuerzo} \\
+\hline
+N & \text{Normal al corte (eje } x\text{)} & \text{Esfuerzo axil (normal)} \\
+V_y,\ V_z & \text{Tangenciales al corte (ejes } y, z\text{)} & \text{Esfuerzo cortante} \\
+M_x\ (M_T) & \text{Vector normal al corte (eje } x\text{)} & \text{Momento torsor} \\
+M_y,\ M_z & \text{Vectores en la sección (ejes } y, z\text{)} & \text{Momento flector} \\
+\hline
+\end{array}$$
+
+También se puede obtener el sistema de esfuerzos internos en $H$ transfiriendo todas las cargas de uno de los lados al centroide $H$ como un **sistema equivalente fuerza-par**.
+
+*(Nota sobre el pórtico en L de las págs. 5–8: las diapositivas escriben `GLE = CE - GLE` por errata de nomenclatura; corresponde al grado de hiperestaticidad externo $GHE = CE - 3 = (2+1)-3 = 0$. Internamente, considerando $n$ elementos y nudos rígidos con $m$ barras concurrentes que aportan $CI = 3m - 3$ coacciones cada uno: $GHI = GLI - CI = (3n-3) - \sum(3m-3) = 0$.)*
+
+---
+
+## 3.2 Particularización a sistema plano. Esfuerzos en vigas. Criterios de signos <a name="3-2"></a>
+
+En un sistema plano (2D) solo actúan tres esfuerzos internos en cada sección:
+- **Esfuerzo axil** $N$.
+- **Esfuerzo cortante** $V$.
+- **Momento flector** $M_\psi$ (notación habitual en estas transparencias).
+
+### Criterio de signos de la asignatura (rebanada diferencial)
+
+¡**Atención!** Este es el criterio exacto usado en todas las transparencias de la EPSC (y determina los signos de $q$, $V$ y $M_\psi$):
+
+$$\begin{array}{|l|l|l|}
+\hline
+\textbf{Esfuerzo (+)} & \textbf{Cara izquierda de la rebanada} & \textbf{Cara derecha de la rebanada} \\
+\hline
+\text{Axil } N > 0 & \text{Hacia la izquierda } (\leftarrow) & \text{Hacia la derecha } (\rightarrow)\ \text{(tracción: alarga fibras)} \\
+\text{Cortante } V > 0 & \text{Hacia abajo } (\downarrow) & \text{Hacia arriba } (\uparrow) \\
+\text{Flector } M_\psi > 0 & \text{Horario } (\circlearrowright) & \text{Antihorario } (\circlearrowleft)\ \text{(comprime fibras sup.)} \\
+\hline
+\end{array}$$
+
+- **Pregunta de diapositiva 60:** *"Comprime las fibras ¿cuál?"* $\implies$ el momento flector positivo **comprime las fibras superiores** y tracciona las inferiores.
+- **Convención gráfica en los diagramas de las transparencias:**
+  - Valores **negativos ($-$)** se dibujan **por encima** del eje horizontal de la viga.
+  - Valores **positivos ($+$)** se dibujan **por debajo** del eje horizontal de la viga (en momentos flectores coincide con el lado de las fibras traccionadas).
+
+[\begin{tikzpicture}[scale=1.0]
+\draw[thick,fill=yellow!70] (0,0) rectangle (0.8,1.2);
+\node at (0.4,0.6) {$+$};
+\draw[->,very thick,blue] (0,0.6) -- (-0.7,0.6) node[left]{$N$};
+\draw[->,very thick,blue] (0.8,0.6) -- (1.5,0.6) node[right]{$N$};
+\draw[->,very thick,orange] (-0.2,1.0) -- (-0.2,0.2) node[below]{$V$};
+\draw[->,very thick,orange] (1.0,0.2) -- (1.0,1.0) node[above]{$V$};
+\draw[->,very thick,purple] (-0.5,0.2) arc[start angle=220,end angle=140,radius=0.5] node[above left]{$M_\psi$};
+\draw[->,very thick,purple] (1.3,0.2) arc[start angle=-40,end angle=40,radius=0.5] node[above right]{$M_\psi$};
+\end{tikzpicture}]
+
+### Tipos de solicitaciones
+
+$$\begin{array}{|l|l|}
+\hline
+\textbf{Esfuerzos presentes} & \textbf{Tipo de solicitación} \\
+\hline
+N \neq 0 & \text{Tracción o compresión simple} \\
+N \neq 0 \text{ y } M_\psi \neq 0 & \text{Flexión / tracción / compresión compuesta} \\
+M_\psi \neq 0 \text{ y } V \neq 0 & \text{Flexión simple} \\
+M_t \neq 0 & \text{Torsión pura} \\
+M_\psi \neq 0\ (V = 0) & \text{Flexión pura (caso teórico)} \\
+\hline
+\end{array}$$
+
+---
+
+## 3.3 Leyes y diagramas de esfuerzos <a name="3-3"></a>
+
+**Utilidad:** conocer el valor y la posición exacta de cada esfuerzo a lo largo de la viga para dimensionar adecuadamente el elemento estructural.
+
+### Tres métodos para obtener leyes y diagramas
+
+1. **Método I — Tradicional (cortes por tramos):**
+   - Calcular reacciones en el D.S.L. global.
+   - Dividir la viga en tramos entre discontinuidades (cambios de carga distribuida, cargas puntuales, momentos concentrados).
+   - Cortar en una posición genérica $x$ en cada tramo, situar $N, V, M_\psi$ en el sentido positivo del criterio en la cara derecha del tramo izquierdo, y aplicar $\sum F_x = 0$, $\sum F_y = 0$, $\sum M_G = 0$.
+   - Evaluar en extremos de cada tramo y puntos donde $V(x) = 0$ (máximos/mínimos de $M_\psi$).
+
+2. **Método II — Cara izquierda de la rebanada (método rápido por inspección):**
+   - Mirar directamente la cara visible (cara izquierda de la rebanada, equivalente a acumular todas las cargas externas a la izquierda de $x$) aplicando el criterio de signos directamente:
+     - $N(x)$: fuerzas hacia la izquierda suman $+$.
+     - $V(x)$: fuerzas hacia abajo suman $+$.
+     - $M_\psi(x)$: momentos horarios respecto al corte suman $+$.
+
+3. **Método III — Método gráfico (integración por áreas):**
+   - Avanzar de izquierda a derecha usando las relaciones integrales del apartado 3.4:
+     - Saltos puntuales en $V$ bajo fuerzas verticales puntuales (fuerza hacia abajo $\implies$ salto en dirección $+$ hacia abajo en el diagrama; fuerza hacia arriba $\implies$ salto en dirección $-$ hacia arriba).
+     - Variación de $V$ igual al área bajo la curva de carga $q(x)$ (si $q$ actúa hacia abajo, $q > 0$).
+     - Saltos puntuales en $M_\psi$ bajo pares concentrados.
+     - Variación de $M_\psi$ igual a menos el área bajo el diagrama de cortante $V(x)$.
+
+---
+
+## 3.4 Relaciones entre carga, esfuerzo cortante y momento flector <a name="3-4"></a>
+
+Sobre un elemento diferencial de longitud $dx$ con carga distribuida $q(x)$ dirigida hacia abajo y el **criterio de signos de la asignatura** ($V > 0$ hacia abajo en cara izquierda y arriba en cara derecha; $M_\psi > 0$ horario en cara izquierda y antihorario en cara derecha):
+
+### Ecuaciones diferenciales
+
+Equilibrio vertical ($\sum F_y = 0$):
+$$-V - q\cdot dx + (V + dV) = 0$$
+$$dV = q\cdot dx$$
+$$q = \frac{dV}{dx}$$
+
+Equilibrio de momentos respecto al centroide derecho $G'$ ($\sum M_{G'} = 0$, horario $+$):
+$$V\cdot dx - M_\psi + q\cdot dx\cdot \frac{dx}{2} + (M_\psi + dM_\psi) = 0$$
+Despreciando el infinitésimo de segundo orden $q\cdot \frac{(dx)^2}{2}$:
+$$V\cdot dx + dM_\psi = 0$$
+$$V = -\frac{dM_\psi}{dx}$$
+
+Relación de segundo orden (derivando la anterior):
+$$q = \frac{d}{dx}\left(-\frac{dM_\psi}{dx}\right) = -\frac{d^2 M_\psi}{dx^2}$$
+
+*(Nota crítica: en bibliografía que define $V > 0$ hacia arriba en la cara izquierda, los signos se invierten a $dV/dx = -q$ y $dM/dx = V$. Para ejercicios de este curso se debe mantener un único criterio coherente de principio a fin.)*
+
+### Ecuaciones integrales (áreas bajo curvas)
+
+Entre dos secciones $1$ y $2$:
+
+$$V_2 - V_1 = \int_1^2 q\cdot dx = A_{\text{carga}}$$
+$$V_2 = V_1 + A_1$$
+
+$$M_{\psi 2} - M_{\psi 1} = -\int_1^2 V\cdot dx = -A_{\text{cortante}}$$
+$$M_{\psi 2} = M_{\psi 1} - A_1$$
+
+**Extremos de momento flector:** donde $V(x) = -\dfrac{dM_\psi}{dx} = 0$, la función $M_\psi(x)$ presenta un máximo o mínimo local.
+
+---
+
+## 3.5 Ejemplos resueltos y erratas detectadas <a name="3-5"></a>
+
+### Ejemplo A — Pórtico en L (Parte 1, págs. 5–18)
+- Geometría: barra vertical de $3\ \text{m}$ (carga horizontal $3\ \text{kN}$ hacia la derecha a $1\ \text{m}$ de la base) y tramo horizontal superior de $1\ \text{m}$ hacia la derecha. Rodillo vertical en $A$ (base), articulación fija en $B$ (extremo derecho).
+- Reacciones: $R_A = 6\ \text{kN}\ (\uparrow)$, $R_{Bx} = 3\ \text{kN}\ (\leftarrow)$, $R_{By} = 6\ \text{kN}\ (\downarrow)$.
+- *(Errata pág. 15: dibuja $6\ \text{kN}$ en $B$ hacia arriba en lugar de hacia abajo.)*
+- Sección a $0.8\ \text{m}$ de la base: compresión $N = 6\ \text{kN}$.
+- Sección a $2\ \text{m}$ de la base ($1\ \text{m}$ sobre la fuerza de $3\ \text{kN}$): $N = 6\ \text{kN}$ (compresión), $V = 3\ \text{kN}$, $M = 3\ \text{kN}\cdot\text{m}$ (horario en el tramo inferior, antihorario en el superior).
+
+### Ejemplo B — Barra 3D en sección $H$ (Parte 1, págs. 34–48)
+- Par de fuerzas de $150\ \text{N}$ separado $450\ \text{mm}$ ($225 + 225\ \text{mm}$):
+  $$M_{\psi x} = 150 \cdot 0.450 = 67.5\ \text{N}\cdot\text{m}$$
+- Fuerza de $100\ \text{N}$ en el extremo inferior de la T ($225\ \text{mm}$ bajo el eje):
+  - $N = 0\ \text{N}$, $V_x = 100\ \text{N}$, $V_y = 0\ \text{N}$.
+  - Con brazo longitudinal $250\ \text{mm}$ (págs. 41–42): $M_{\psi y} = 100 \cdot 0.250 = 25\ \text{N}\cdot\text{m}$ *(nota: pág. 34 acota $300\ \text{mm}$ arriba, inconsistente con el cálculo)*.
+  - Momento torsor respecto al eje $z$: $M_T = 100 \cdot 0.225 = 22.5\ \text{N}\cdot\text{m}$ *(pág. 41 lo etiqueta por errata como $M_{\psi z}$)*.
+
+### Ejemplo C — Viga biapoyada $L = 3\ \text{m}$ con carga distribuida (Parte 1, págs. 49–59; Parte 2, págs. 3–11)
+- Datos: $q = 4\ \text{kN/m}\ (\downarrow)$, fuerza axil $5\ \text{kN}\ (\leftarrow)$ en $A$.
+- Reacciones: $R_A = 6\ \text{kN}\ (\uparrow)$, $R_{By} = 6\ \text{kN}\ (\uparrow)$, $R_{Bx} = 5\ \text{kN}\ (\rightarrow)$.
+- Leyes de esfuerzos ($0 \le x \le 3\ \text{m}$, criterio de la asignatura):
+  $$N(x) = 5\ \text{kN}$$
+  $$V(x) = (4x - 6)\ \text{kN}$$
+  $$M_\psi(x) = (-2x^2 + 6x)\ \text{kN}\cdot\text{m}$$
+- Valores clave: en $x = 1\ \text{m}$: $N = 5\ \text{kN}$, $V = -2\ \text{kN}$, $M_\psi = 4\ \text{kN}\cdot\text{m}$; en $x = 1.5\ \text{m}$: $V = 0$, $M_{\max} = 4.5\ \text{kN}\cdot\text{m}$; en $x = 0$ y $x = 3\ \text{m}$: $M_\psi = 0$.
+
+### Ejemplo D — Viga biapoyada $L = 12\ \text{m}$ completa (Parte 2, págs. 22–57)
+- Datos: $q = 300\ \text{N/m}\ (\downarrow)$ en $[0, 6]\ \text{m}$; puntual $450\ \text{N}\ (\downarrow)$ y par concentrado $3000\ \text{N}\cdot\text{m}$ en $x = 8\ \text{m}$; puntual $900\ \text{N}\ (\downarrow)$ en $x = 10.5\ \text{m}$; axial $100\ \text{N}\ (\rightarrow)$ en $x = 12\ \text{m}$.
+- Reacciones usadas en las diapositivas (asumiendo el par de $3000\ \text{N}\cdot\text{m}$ en sentido **horario**, como reflejan las ecuaciones de S3 y S4):
+  $$R_{Ax} = 100\ \text{N}\ (\leftarrow), \qquad R_{Ay} = 1362.5\ \text{N}\ (\uparrow), \qquad R_B = 1787.5\ \text{N}\ (\uparrow)$$
+- **Leyes exactas (corrigiendo erratas de redondeo y unidades de la diapositiva):**
+
+$$\begin{array}{|l|l|l|l|}
+\hline
+\textbf{Tramo (m)} & N(x)\ (\text{N}) & V(x)\ (\text{N}) & M_\psi(x)\ (\text{N}\cdot\text{m}) \\
+\hline
+0 \le x < 6 & 100 & 300x - 1362.5 & 1362.5x - 150x^2 \\
+6 \le x < 8 & 100 & 437.5 & 1362.5x - 1800(x-3) \\
+8 \le x < 10.5 & 100 & 887.5 & 1362.5x - 1800(x-3) + 3000 - 450(x-8) \\
+10.5 \le x < 12 & 100 & 1787.5 & 1362.5x - 1800(x-3) + 3000 - 450(x-8) - 900(x-10.5) \\
+\hline
+\end{array}$$
+
+- **Valores exactos clave:**
+  - $V(0^+) = -1362.5\ \text{N}$, $V(x_0) = 0$ en $x_0 = \dfrac{1362.5}{300} \approx 4.542\ \text{m}$, $V(6) = 437.5\ \text{N}$, $V(8^+) = 887.5\ \text{N}$, $V(10.5^+) = 1787.5\ \text{N}$.
+  - $M_\psi(0) = 0\ \text{N}\cdot\text{m}$, $M_{\max,\text{tramo 1}}(4.542) \approx 3094.0\ \text{N}\cdot\text{m}$, $M_\psi(6) = 2775\ \text{N}\cdot\text{m}$, $M_\psi(8^-) = 1900\ \text{N}\cdot\text{m}$, $M_\psi(8^+) = 4900\ \text{N}\cdot\text{m}$, $M_\psi(10.5) = 2681.25\ \text{N}\cdot\text{m}$, $M_\psi(12) = 0\ \text{N}\cdot\text{m}$.
+- **Erratas detectadas en las diapositivas del Ejemplo D (para no arrastrarlas en exámenes):**
+  - Las ecuaciones de $M_\psi(x)$ llevan escrito `kNm` cuando las cifras están en $\text{N}$ y $\text{m}$ ($\text{N}\cdot\text{m}$).
+  - En tramos 2–4 truncan $1362.5$ a $1362$ (dando $M(10.5)=2676\ \text{N}\cdot\text{m}$ en vez de $2681.25\ \text{N}\cdot\text{m}$).
+  - En pág. 43 y 57 etiquetan los momentos en `N` en lugar de `N·m` y muestran `2775,5` y `2678`.
+  - En pág. 52 escriben `V_2 = 437,5 + 0 = 437,5` en lugar de $V_3$.
+  - En pág. 57 el área del triángulo es $1362.5 \times 4.54 / 2 = 3092.9$ (no `3083`).
+  - En el dibujo del par de $3000\ \text{N}\cdot\text{m}$ el arco parece antihorario aunque las ecuaciones usan par horario.
+  - En págs. 10–11 (y 37, 39, 43) el eje vertical de $V$ o $M$ lleva una `N` azul por copia de plantilla.
+
+---
+
+## 3.6 Ejercicios propuestos en las transparencias <a name="3-6"></a>
+
+1. **Viga con brazo acodado $D$ (Parte 1, págs. 30–31):** carga uniforme $300\ \text{lb/ft}$ sobre $AB$ (luz total $8\ \text{ft}$: $4\ \text{ft} + 2\ \text{ft} + 2\ \text{ft}$), fuerza puntual $300\ \text{lb}$ en $D$ sobre el brazo acoplado en $C$.
+   - Calcular las fuerzas internas en $C$.
+   - Calcular las fuerzas internas en el punto medio del segmento $AC$.
+2. **Viga $AB$ con apoyos excéntricos $C$ y $G$ (Parte 1, pág. 32):** tramos de $1.2\ \text{ft}$ (total $4.8\ \text{ft}$), excentricidad vertical de apoyos $0.8\ \text{ft}$, cargas puntuales $1.5\ \text{kips}$, $6\ \text{kips}$ y $1.5\ \text{kips}$. Dibujar diagramas de $V$ y $M$ y hallar los valores absolutos máximos.
