@@ -1,0 +1,213 @@
+# Tema 4. Estructuras articuladas
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 4 — 3 PDFs: Entramados y máquinas (49 págs.), Celosías: teoría y tipologías (58 págs.), Método de los nudos y de las secciones (34 págs.).
+
+## Índice
+
+- [4.1 Entramados y máquinas: Método de los elementos](#4-1)
+- [4.2 Armaduras o celosías: conceptos y estabilidad](#4-2)
+- [4.3 Nudos especiales y barras de esfuerzo nulo](#4-3)
+- [4.4 Método de los nudos](#4-4)
+- [4.5 Método de las secciones](#4-5)
+- [4.6 Estructuras articuladas espaciales (3D)](#4-6)
+- [4.7 Tipologías de cerchas y vigas de celosía](#4-7)
+- [4.8 Ejemplos resueltos y erratas detectadas](#4-8)
+- [4.9 Ejercicios propuestos en las transparencias](#4-9)
+
+---
+
+## 4.1 Entramados y máquinas: Método de los elementos <a name="4-1"></a>
+
+Los **entramados** (estructuras) y las **máquinas/mecanismos** contienen **elementos multifuerzas** (sometidos a 3 o más fuerzas o a momentos), por lo que no pueden resolverse como celosías simples.
+
+### Algoritmo de resolución (5 pasos)
+
+1. **Equilibrio global:** considerar el entramado completo como sólido libre y plantear las 3 ecuaciones de equilibrio ($\sum F_x = 0$, $\sum F_y = 0$, $\sum M_P = 0$).
+   - Si **sigue siendo rígido** al separarlo de sus apoyos: tiene 3 incógnitas de reacción y se determinan directamente.
+   - Si **deja de ser rígido** al separarlo de sus apoyos (ej.: pórtico triarticulado o dos pasadores fijos): tiene más de 3 incógnitas y deben completarse desarmando el sistema.
+2. **Clasificar los elementos:** identificar cuáles son **de dos fuerzas** (rectos o curvos, articulados solo en dos extremos y sin cargas intermedias) y cuáles son **multifuerzas**.
+3. **Elementos de dos fuerzas:** soportan dos fuerzas iguales, opuestas y colineales (magnitud desconocida, **dirección conocida** a lo largo de la línea que une ambos pasadores).
+4. **Desarmar el entramado:** dibujar el D.S.L. de cada elemento multifuerza aplicando la 3.ª ley de Newton (fuerzas iguales y opuestas en los enlaces compartidos):
+   - Unión con elemento de 2 fuerzas $\implies 1$ incógnita (dirección conocida).
+   - Unión entre dos elementos multifuerza $\implies 2$ componentes desconocidas $(F_x, F_y)$.
+   - **Regla de carga aplicada en un pasador:** se asigna a **uno solo** de los elementos conectados (nunca duplicarla), de modo que al reensamblar las fuerzas internas se cancelen y quede solo la carga externa.
+5. **Resolver las ecuaciones de equilibrio** de cada elemento hasta obtener reacciones y fuerzas internas en los enlaces.
+
+*(Recomendación: plantear primero el equilibrio global para minimizar el tamaño del sistema de ecuaciones.)*
+
+---
+
+## 4.2 Armaduras o celosías: conceptos y estabilidad <a name="4-2"></a>
+
+### 4 hipótesis fundamentales de una celosía ideal
+
+1. Solo **elementos de dos fuerzas** (no existe flexión; únicamente tracción $T$ o compresión $C$).
+2. Solo **barras rectas**.
+3. **Nunca** se prolonga una barra más allá de una articulación.
+4. Las cargas externas se aplican **solo en los nudos**.
+
+- **Tracción ($T$):** la barra se estira; en el D.S.L. de la barra las fuerzas **salen** de ella; en el D.S.L. del nudo las fuerzas **tiran** (salen) del nudo.
+- **Compresión ($C$):** la barra se acorta; en el D.S.L. de la barra las fuerzas **entran** (empujan) a ella; en el D.S.L. del nudo las fuerzas **empujan** hacia el nudo.
+
+### Clasificación de celosías planas
+
+- **Simples:** se forman partiendo de un triángulo básico (3 barras, 3 nudos) y añadiendo cada nuevo nudo unido mediante 2 barras no alineadas:
+
+$$b = 3 + 2(n - 3) = 2n - 3$$
+
+- **Compuestas:** formadas uniendo dos o más celosías simples de modo indeformable.
+- **Complejas:** ni simples ni compuestas (no pueden resolverse solo con triángulos sucesivos).
+
+### Criterio de estabilidad / isostatismo interno ($b$ barras, $n$ nudos)
+
+$$\begin{array}{|l|l|}
+\hline
+\textbf{Condición} & \textbf{Clasificación interna} \\
+\hline
+b > 2n - 3 & \text{Hiperestática interna} \\
+b = 2n - 3 & \text{Isostática interna (estrictamente indeformable)} \\
+b < 2n - 3 & \text{Inestable interna (mecanismo)} \\
+\hline
+\end{array}$$
+
+*(Para el equilibrio externo de una celosía simple rígida se requieren 3 coacciones no concurrentes ni paralelas.)*
+
+---
+
+## 4.3 Nudos especiales y barras de esfuerzo nulo <a name="4-3"></a>
+
+Identificar estos casos antes de plantear ecuaciones ahorra trabajo (solo si **no** hay apoyo ni carga externa adicional en el nudo):
+
+$$\begin{array}{|l|l|}
+\hline
+\textbf{Configuración del nudo } A & \textbf{Resultado directo} \\
+\hline
+\text{4 barras colineales 2 a 2 (sin carga)} & N_{AE} = N_{AC},\quad N_{AD} = N_{AB} \\
+\text{3 barras (2 colineales) + carga } P \text{ colineal con la 3.ª} & N_{AD} = N_{AB},\quad N_{AC} = P \\
+\text{3 barras (2 colineales), sin carga} & N_{AC} = 0,\quad N_{AD} = N_{AB} \\
+\text{2 barras colineales, sin carga} & N_{AD} = N_{AB} \\
+\text{2 barras no colineales, sin carga} & N_{AD} = 0,\quad N_{AB} = 0 \\
+\hline
+\end{array}$$
+
+*(Antes de declarar una barra de esfuerzo nulo hay que comprobar **dónde está cargada** la estructura.)*
+
+---
+
+## 4.4 Método de los nudos <a name="4-4"></a>
+
+1. Calcular las reacciones externas en el D.S.L. global de la celosía.
+2. Detectar nudos especiales y aprovechar simetrías.
+3. Aislar un nudo con **como máximo 2 incógnitas** (en el plano solo hay 2 ecuaciones por nudo, ya que todas las fuerzas son concurrentes):
+
+$$\sum F_x = 0 \qquad \sum F_y = 0$$
+
+4. Suponer las barras desconocidas saliendo del nudo (tracción) o con sentido físico evidente; un resultado negativo indica sentido opuesto (compresión si se supuso tracción).
+5. Avanzar nudo a nudo hasta determinar todas las barras.
+
+---
+
+## 4.5 Método de las secciones <a name="4-5"></a>
+
+Ideal para calcular esfuerzos en **barras interiores concretas** sin recorrer toda la armadura.
+
+1. Calcular las reacciones externas en el D.S.L. global (si la sección elegida las incluye).
+2. Trazar un corte imaginario que divida la estructura en dos partes y **no corte más de 3 barras incógnita** (en 2D solo disponemos de 3 ecuaciones de equilibrio).
+3. Elegir la parte con menos fuerzas externas y dibujar su D.S.L. con los esfuerzos internos de las barras cortadas como fuerzas externas (iguales y opuestas en la otra mitad).
+4. Aplicar las 3 ecuaciones de equilibrio, usando preferiblemente **momentos respecto al punto de concurrencia** de dos incógnitas para despejar directamente la tercera:
+
+$$\sum M_P = 0 \qquad \sum F_x = 0 \qquad \sum F_y = 0$$
+
+---
+
+## 4.6 Estructuras articuladas espaciales (3D) <a name="4-6"></a>
+
+- La unidad básica indeformable en el espacio es el **tetraedro** (4 nudos, 6 barras).
+- En cada nudo (fuerzas concurrentes en 3D) se dispone de **3 ecuaciones de equilibrio**:
+
+$$\sum F_x = 0 \qquad \sum F_y = 0 \qquad \sum F_z = 0$$
+
+- **Descomposición vectorial de la fuerza $F$** en una barra de longitud $l$ y proyecciones $(\Delta x, \Delta y, \Delta z)$:
+
+$$F_x = F\frac{\Delta x}{l} \qquad F_y = F\frac{\Delta y}{l} \qquad F_z = F\frac{\Delta z}{l}$$
+
+$$l = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$$
+
+---
+
+## 4.7 Tipologías de cerchas y vigas de celosía <a name="4-7"></a>
+
+**Partes de una viga de celosía:** cordón superior, cordón inferior, montantes (verticales) y diagonales (inclinadas).
+
+**Evolución de cerchas de cubierta a dos aguas:**
+- **Triangular:** dos pares y un tirante (evita los empujes al vacío en los arranques).
+- **Pendolón:** añade barra vertical central para reducir flexión del tirante y mejorar ensamblaje en cumbrera.
+- **Española:** añade tornapuntas para acortar la luz de los pares.
+- **Inglesa:** mayor número de barras cortas (maderas robustas pero cortas).
+- **Belga:** sin barras verticales; usa péndolas inclinadas y tirantillas.
+- **Alemana / Suiza:** liberan espacio interior (barras inferiores continuas o tirante curvo/poligonal).
+- **Palladio:** barra horizontal superior ("puente") evitando el pendolón visto.
+- **Polonceau (simple, compuesta y peraltada):** evolución post-revolución industrial (acero); la compuesta cubre mayores luces y la peraltada quiebra el tirante.
+
+**Tipologías de vigas de celosía:**
+- **Pratt:** bajo cargas verticales descendentes, las **diagonales trabajan a tracción ($T$)** y los montantes a compresión.
+- **Howe:** bajo cargas verticales descendentes, las **diagonales trabajan a compresión ($C$)** y los montantes a tracción.
+- **Warren:** triangulación mediante diagonales alternas (sin montantes o con ellos).
+- **Otras:** Fink, Baltimore, K-truss.
+
+---
+
+## 4.8 Ejemplos resueltos y erratas detectadas <a name="4-8"></a>
+
+### Ejemplo A — Celosía simétrica $ABCDEF$ (PDF nudos, págs. 2–12)
+- Cargas: $7\ \text{kN}\ (\downarrow)$ en $A$ y $C$, $24\ \text{kN}\ (\downarrow)$ en $B$, $8\ \text{kN}\ (\downarrow)$ en $E$.
+- Reacciones: $F_x = 0$, $D_y = F_y = \dfrac{7 + 24 + 8 + 7}{2} = 23\ \text{kN}\ (\uparrow)$.
+- Nudo $A$: $N_{AB} = 0$, $N_{AD} = 7\ \text{kN}$ (C). Por simetría: $N_{BC} = 0$, $N_{FC} = 7\ \text{kN}$ (C).
+- Nudo $D$ (triángulo $8:15:17$ implícito, $\sin\alpha = 8/17$, $\cos\alpha = 15/17$):
+  $$-7 + 23 + N_{BD}\sin\alpha = 0 \implies N_{BD} = -34\ \text{kN}\ (\text{Compresión})$$
+  $$N_{DE} + N_{BD}\cos\alpha = 0 \implies N_{DE} = 30\ \text{kN}\ (\text{Tracción})$$
+  Por simetría: $N_{BF} = 34\ \text{kN}$ (C), $N_{EF} = 30\ \text{kN}$ (T).
+- Nudo $E$: $N_{BE} = 8\ \text{kN}$ (T).
+- **Erratas detectadas en diapositivas:**
+  - En págs. 6–7 y 12 se escribe $F_{AB=0}$ también en el tramo $BC$.
+  - **Grave (pág. 12):** en la diapositiva final de "Respuesta" se invierten los rótulos de **tracción/compresión**: ponen $N_{DB} = 34\ \text{kN}$ *Tracción* y $N_{DE} = 30\ \text{kN}$ *Compresión*. Los valores físicos correctos (coherentes con pág. 10 y el equilibrio del nudo $B$: $2 \cdot 34 \cdot \frac{8}{17} = 32\ \text{kN} = 24 + 8$) son **$N_{BD} = N_{BF} = 34\ \text{kN}$ (Compresión)** y **$N_{DE} = N_{EF} = 30\ \text{kN}$ (Tracción)**.
+
+### Ejemplo B — Armadura triangular $ABC$ (PDF nudos, págs. 13–16)
+- Catetos $2\ \text{m} \times 2\ \text{m}$ ($\alpha = 45^{\circ}$), carga horizontal $500\ \text{N}\ (\rightarrow)$ en $B$.
+- Resultados: $F_{BC} = 707.1\ \text{N}$ (C), $F_{BA} = 500\ \text{N}$ (T), $F_{CA} = 500\ \text{N}$ (T), $C_y = 500\ \text{N}\ (\uparrow)$, $A_x = 500\ \text{N}\ (\leftarrow)$, $A_y = 500\ \text{N}\ (\downarrow)$.
+
+### Ejemplo C — Método de las secciones $ABCGED$ (PDF nudos, págs. 19–21)
+- Tramos $3 \times 4\ \text{m} = 12\ \text{m}$, altura $3\ \text{m}$; cargas $400\ \text{N}\ (\rightarrow)$ en $E$ y $1200\ \text{N}\ (\downarrow)$ en $C$.
+- Reacciones: $A_x = 400\ \text{N}\ (\leftarrow)$, $D_y = 900\ \text{N}\ (\uparrow)$, $A_y = 300\ \text{N}\ (\uparrow)$.
+- Corte $a$–$a$ (parte izquierda):
+  - $\sum M_G = 0 \implies -300(4) - 400(3) + F_{BC}(3) = 0 \implies F_{BC} = 800\ \text{N}$ (T).
+  - $\sum M_C = 0 \implies -300(8) + F_{GE}(3) = 0 \implies F_{GE} = 800\ \text{N}$ (C).
+  - $\sum F_y = 0 \implies 300 - \dfrac{3}{5}F_{GC} = 0 \implies F_{GC} = 500\ \text{N}$ (T).
+
+### Ejemplo D — Pórtico triarticulado con rótula en $B$ (PDF entramados, págs. 24–30)
+- Altura $4\ \text{m}$, luz $2 + 2 = 4\ \text{m}$, $q = 5\ \text{T/m}$ en $[0, 2]\ \text{m}$, carga puntual $20\ \text{T}$ a $1\ \text{m}$ de $C$.
+- *(Erratas en diapositiva: etiqueta la carga puntual como `20 T/m`, las reacciones en $C$ como $B_x, B_y$ en el dibujo y en pág. 29 escribe $C_y = -3.75\ \text{T}$ en lugar de $C_x$.)*
+- Parte izquierda ($\sum M_B = 0$): $A_y = 2A_x + 5$.
+- Global ($\sum M_C = 0$): $20(1) + 10(3) - 4(2A_x + 5) = 0 \implies A_x = 3.75\ \text{T}\ (\rightarrow)$, $A_y = 12.5\ \text{T}\ (\uparrow)$.
+- Global ($\sum F_y = 0, \sum F_x = 0$): $C_y = 17.5\ \text{T}\ (\uparrow)$, $C_x = -3.75\ \text{T}\ (\leftarrow)$.
+
+### Ejemplo E — Entramado $ABCGED$ con elemento de 2 fuerzas $BE$ (PDF entramados, págs. 31–49)
+- Apoyos fijos en $A$ y $G$ (deja de ser rígido al separarlo: 4 incógnitas externas).
+- Cargas: $6\ \text{kN}\ (\downarrow)$ en pasador $C$ (asignada solo a $ABC$), $8\ \text{kN}\ (\rightarrow)$ en punto medio de $CD$.
+- Elemento de dos fuerzas: $BE$ (fuerza axial $T$).
+- Resultados exactos (comprobados en todos los elementos):
+  - $G_x = 5\ \text{kN}\ (\rightarrow)$, $G_y = -18\ \text{kN}\ (\downarrow)$.
+  - $A_x = -13\ \text{kN}\ (\leftarrow)$, $A_y = 24\ \text{kN}\ (\uparrow)$.
+  - $C_x = 13\ \text{kN}$, $C_y = 18\ \text{kN}$ (sobre $ABC$ hacia derecha/arriba; sobre $CD$ hacia izquierda/abajo).
+  - $D_x = -5\ \text{kN}$, $D_y = -18\ \text{kN}$ (sobre $CD$ hacia derecha/arriba; sobre $GED$ hacia izquierda/abajo).
+  - $T_{BE} = 36\ \text{kN}$ (tracción en $BE$: tira de $ABC$ hacia abajo y de $GED$ hacia arriba).
+
+---
+
+## 4.9 Ejercicios propuestos en las transparencias <a name="4-9"></a>
+
+- **Entramados:** $ABCDF$ con carga $2400\ \text{N}$ y variantes ($3.6\ \text{kN}$ con carga en $J$), marco con barra $DE$ y carga $480\ \text{N}$, grúa con polea $W/P$, estructura con polea $D$ y carga $1.8\ \text{kN}$, bastidor con cilindro/cilindros de $r = 100\ \text{mm}$.
+- **Mecanismos:** alicates de palanca ($240\ \text{N}$), pala cargadora ($12\ \text{kN}$), plataforma elevadora, mecanismo biela-manivela ($800\ \text{N}$), guía deslizante ($25\ \text{N}\cdot\text{m}$), estructura curva ($200\ \text{N}$, $100\ \text{N}$), triángulo con fuerza $P$ y $240\ \text{N}$.
+- **Armaduras/celosías:** cercha en voladizo ($1000\ \text{N}$, corte $a$–$a$), cercha de 6 paneles ($h = 8\ \text{m}$, $30\ \text{m}$, corte $n$–$n$), cercha de 6 paneles ($3\ \text{m}$ c/u, $h = 6.75\ \text{m}$), celosía vertical con cortes $s$–$s$ y $t$–$t$, grúa con celosía, cerchas con apoyos inclinados ($3:4:5$, $105\ \text{kN}$, $60\ \text{kN}$), y armaduras espaciales 3D (pirámide $ABCD$ con coordenadas y mástil espacial $ABCD$).
