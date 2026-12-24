@@ -1,0 +1,193 @@
+# Anexo. Tablas de perfiles comerciales y huecos
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** PDF 1 — Tablas 2.A1.1 a 2.A1.10 (12 págs.) y PDF 2 — Tablas 2.A2.1 a 2.A2.3 (7 págs.).
+
+## Índice
+
+- [A.1 Definición de términos de sección](#a-1)
+- [A.2 Perfiles IPN (Tabla 2.A1.1)](#a-2)
+- [A.3 Perfiles IPE (Tabla 2.A1.2)](#a-3)
+- [A.4 Perfiles HEB y HEA (Tabla 2.A1.3)](#a-4)
+- [A.5 Perfiles HEM (Tabla 2.A1.3)](#a-5)
+- [A.6 Perfiles UPN (Tabla 2.A1.4)](#a-6)
+- [A.7 Perfiles L, LD, T, Redondos, Cuadrados y Rectangulares](#a-7)
+- [A.8 Perfiles huecos conformados en frío (Tablas 2.A2.1–2.A2.3)](#a-8)
+- [A.9 Erratas detectadas en los PDFs de tablas](#a-9)
+
+---
+
+## A.1 Definición de términos de sección <a name="a-1"></a>
+
+- $A$: área de la sección ($\text{cm}^2$).
+- $S_x, S_y$: momento estático de media sección respecto a $X$ o $Y$ ($\text{cm}^3$).
+- $I_x, I_y$: momentos de inercia respecto a los ejes baricéntricos $X, Y$ ($\text{cm}^4$).
+- $W_x, W_y$: módulos resistentes elásticos ($\text{cm}^3$):
+  - Simétricos (IPN, IPE, HEB, HEA, HEM, huecos): $W_x = \dfrac{2I_x}{h}$, $W_y = \dfrac{2I_y}{b}$.
+  - UPN: $W_x = \dfrac{2I_x}{h}$, $W_y = \dfrac{I_y}{b - c}$ *(el PDF escribe por errata $2I_y:(b-c)$)*.
+  - T: $W_x = \dfrac{I_x}{a - z}$, $W_y = \dfrac{2I_y}{b}$.
+  - Redondo: $W_x = \dfrac{2I_x}{d}$; Cuadrado: $W_x = \dfrac{2I_x}{d}$, $W_z = \dfrac{\sqrt{2}I_x}{d}$.
+- $i_x = \sqrt{I_x/A}$, $i_y = \sqrt{I_y/A}$: radios de giro ($\text{cm}$).
+- $I_t$: módulo de torsión ($\text{cm}^4$); $I_a$: módulo de alabeo ($\text{cm}^6$).
+- $u$: perímetro ($\text{mm}$); $p$: peso por metro ($\text{kp/m}$).
+
+---
+
+## A.2 Perfiles IPN (Tabla 2.A1.1) <a name="a-2"></a>
+
+$$\begin{array}{|l|r|r|r|r|r|r|r|r|r|}
+\hline
+\textbf{Perfil} & h\ (\text{mm}) & b\ (\text{mm}) & A\ (\text{cm}^2) & S_x\ (\text{cm}^3) & I_x\ (\text{cm}^4) & W_x\ (\text{cm}^3) & i_x\ (\text{cm}) & I_y\ (\text{cm}^4) & W_y\ (\text{cm}^3) \\
+\hline
+\text{IPN 80} & 80 & 42 & 7.58 & 11.4 & 77.8 & 19.5 & 3.20 & 6.29 & 3.00 \\
+\text{IPN 100} & 100 & 50 & 10.6 & 19.9 & 171 & 34.2 & 4.01 & 12.2 & 4.88 \\
+\text{IPN 120} & 120 & 58 & 14.2 & 31.8 & 328 & 54.7 & 4.81 & 21.5 & 7.41 \\
+\text{IPN 140} & 140 & 66 & 18.3 & 47.7 & 573 & 81.9 & 5.61 & 35.2 & 10.7 \\
+\text{IPN 160} & 160 & 74 & 22.8 & 68.0 & 935 & 117 & 6.40 & 54.7 & 14.8 \\
+\text{IPN 180} & 180 & 82 & 27.9 & 93.4 & 1450 & 161 & 7.20 & 81.3 & 19.8 \\
+\text{IPN 200} & 200 & 90 & 33.5 & 125 & 2140 & 214 & 8.00 & 117 & 26.0 \\
+\text{IPN 220} & 220 & 98 & 39.6 & 162 & 3060 & 278 & 8.80 & 162 & 33.1 \\
+\text{IPN 240} & 240 & 106 & 46.1 & 206 & 4250 & 354 & 9.59 & 221 & 41.7 \\
+\text{IPN 260} & 260 & 113 & 53.4 & 257 & 5740 & 442 & 10.4 & 288 & 51.0 \\
+\text{IPN 280} & 280 & 119 & 61.1 & 316 & 7590 & 542 & 11.1 & 364 & 61.2 \\
+\text{IPN 300} & 300 & 125 & 69.1 & 381 & 9800 & 653 & 11.9 & 451 & 72.2 \\
+\text{IPN 320} & 320 & 131 & 77.8 & 457 & 12510 & 782 & 12.7 & 555 & 84.7 \\
+\text{IPN 340} & 340 & 137 & 86.8 & 540 & 15700 & 923 & 13.5 & 674 & 98.4 \\
+\text{IPN 360} & 360 & 143 & 97.1 & 638 & 19610 & 1090 & 14.2 & 818 & 114 \\
+\text{IPN 380} & 380 & 149 & 107 & 741 & 24010 & 1260 & 15.0 & 975 & 131 \\
+\text{IPN 400} & 400 & 155 & 118 & 857 & 29210 & 1460 & 15.7 & 1160 & 149 \\
+\text{IPN 450} & 450 & 170 & 147 & 1200 & 45850 & 2040 & 17.7 & 1730 & 203 \\
+\text{IPN 500} & 500 & 185 & 180 & 1620 & 68740 & 2750 & 19.6 & 2480 & 268 \\
+\text{IPN 550} & 550 & 200 & 213 & 2120 & 99180 & 3610 & 21.6 & 3490 & 349 \\
+\text{IPN 600} & 600 & 215 & 254 & 2730 & 139000 & 4630 & 23.4 & 4670 & 443 \\
+\hline
+\end{array}$$
+
+---
+
+## A.3 Perfiles IPE (Tabla 2.A1.2) <a name="a-3"></a>
+
+$$\begin{array}{|l|r|r|r|r|r|r|r|r|r|}
+\hline
+\textbf{Perfil} & h\ (\text{mm}) & b\ (\text{mm}) & A\ (\text{cm}^2) & S_x\ (\text{cm}^3) & I_x\ (\text{cm}^4) & W_x\ (\text{cm}^3) & i_x\ (\text{cm}) & I_y\ (\text{cm}^4) & W_y\ (\text{cm}^3) \\
+\hline
+\text{IPE 80} & 80 & 46 & 7.64 & 11.6 & 80.1 & 20.0 & 3.24 & 8.49 & 3.69 \\
+\text{IPE 100} & 100 & 55 & 10.3 & 19.7 & 171 & 34.2 & 4.07 & 15.9 & 5.79 \\
+\text{IPE 120} & 120 & 64 & 13.2 & 30.4 & 318 & 53.0 & 4.90 & 27.7 & 8.65 \\
+\text{IPE 140} & 140 & 73 & 16.4 & 44.2 & 541 & 77.3 & 5.74 & 44.9 & 12.3 \\
+\text{IPE 160} & 160 & 82 & 20.1 & 61.9 & 869 & 109 & 6.58 & 68.3 & 16.7 \\
+\text{IPE 180} & 180 & 91 & 23.9 & 83.2 & 1320 & 146 & 7.42 & 101 & 22.2 \\
+\text{IPE 200} & 200 & 100 & 28.5 & 110 & 1940 & 194 & 8.26 & 142 & 28.5 \\
+\text{IPE 220} & 220 & 110 & 33.4 & 143 & 2770 & 252 & 9.11 & 205 & 37.3 \\
+\text{IPE 240} & 240 & 120 & 39.1 & 183 & 3890 & 324 & 9.97 & 284 & 47.3 \\
+\text{IPE 270} & 270 & 135 & 45.9 & 242 & 5790 & 429 & 11.2 & 420 & 62.2 \\
+\text{IPE 300} & 300 & 150 & 53.8 & 314 & 8360 & 557 & 12.5 & 604 & 80.5 \\
+\text{IPE 330} & 330 & 160 & 62.6 & 402 & 11770 & 713 & 13.7 & 788 & 98.5 \\
+\text{IPE 360} & 360 & 170 & 72.7 & 510 & 16270 & 904 & 15.0 & 1040 & 123 \\
+\text{IPE 400} & 400 & 180 & 84.5 & 654 & 23130 & 1160 & 16.5 & 1320 & 146 \\
+\text{IPE 450} & 450 & 190 & 98.8 & 851 & 33740 & 1500 & 18.5 & 1680 & 176 \\
+\text{IPE 500} & 500 & 200 & 116 & 1100 & 48200 & 1930 & 20.4 & 2140 & 214 \\
+\text{IPE 550} & 550 & 210 & 134 & 1390 & 67120 & 2440 & 22.3 & 2670 & 254 \\
+\text{IPE 600} & 600 & 220 & 155 & 1760 & 92080 & 3070 & 24.3 & 3390 & 308 \\
+\hline
+\end{array}$$
+
+---
+
+## A.4 Perfiles HEB y HEA (Tabla 2.A1.3) <a name="a-4"></a>
+
+$$\begin{array}{|l|r|r|r|r|r|r|r|r|r|}
+\hline
+\textbf{Perfil} & h\ (\text{mm}) & b\ (\text{mm}) & A\ (\text{cm}^2) & S_x\ (\text{cm}^3) & I_x\ (\text{cm}^4) & W_x\ (\text{cm}^3) & i_x\ (\text{cm}) & I_y\ (\text{cm}^4) & W_y\ (\text{cm}^3) \\
+\hline
+\text{HEB 100} & 100 & 100 & 26.0 & 52.1 & 450 & 90 & 4.16 & 167 & 33 \\
+\text{HEB 120} & 120 & 120 & 34.0 & 82.6 & 864 & 144 & 5.04 & 318 & 53 \\
+\text{HEB 140} & 140 & 140 & 43.0 & 123 & 1509 & 216 & 5.93 & 550 & 79 \\
+\text{HEB 160} & 160 & 160 & 54.3 & 177 & 2492 & 311 & 6.78 & 889 & 111 \\
+\text{HEB 180} & 180 & 180 & 65.3 & 241 & 3831 & 426 & 7.66 & 1363 & 151 \\
+\text{HEB 200} & 200 & 200 & 78.1 & 321 & 5696 & 570 & 8.54 & 2003 & 200 \\
+\text{HEB 220} & 220 & 220 & 91.0 & 414 & 8091 & 736 & 9.43 & 2843 & 258 \\
+\text{HEB 240} & 240 & 240 & 106.0 & 527 & 11259 & 938 & 10.3 & 3923 & 327 \\
+\text{HEB 260} & 260 & 260 & 118.4 & 641 & 14919 & 1150 & 11.2 & 5135 & 395 \\
+\text{HEB 280} & 280 & 280 & 131.4 & 767 & 19270 & 1380 & 12.1 & 6595 & 471 \\
+\text{HEB 300} & 300 & 300 & 149.1 & 934 & 25166 & 1680 & 13.0 & 8563 & 571 \\
+\text{HEB 400} & 400 & 300 & 197.8 & 1620 & 57680 & 2880 & 17.1 & 10819 & 721 \\
+\text{HEB 500} & 500 & 300 & 238.6 & 2410 & 107176 & 4290 & 21.2 & 12624 & 842 \\
+\text{HEB 600} & 600 & 300 & 270.0 & 3210 & 171041 & 5700 & 25.2 & 13530 & 902 \\
+\hline
+\text{HEA 100} & 96 & 100 & 21.2 & 41.5 & 349 & 73 & 4.06 & 134 & 27 \\
+\text{HEA 120} & 114 & 120 & 25.3 & 59.7 & 606 & 106 & 4.89 & 231 & 38 \\
+\text{HEA 140} & 133 & 140 & 31.4 & 86.7 & 1033 & 155 & 5.73 & 389 & 56 \\
+\text{HEA 160} & 152 & 160 & 38.8 & 123 & 1673 & 220 & 6.57 & 616 & 77 \\
+\text{HEA 180} & 171 & 180 & 45.3 & 162 & 2510 & 294 & 7.45 & 925 & 103 \\
+\text{HEA 200} & 190 & 200 & 53.8 & 215 & 3692 & 389 & 8.28 & 1336 & 134 \\
+\text{HEA 220} & 210 & 220 & 64.3 & 284 & 5410 & 515 & 9.17 & 1955 & 178 \\
+\text{HEA 240} & 230 & 240 & 76.8 & 372 & 7763 & 675 & 10.1 & 2769 & 231 \\
+\text{HEA 300} & 290 & 300 & 112.5 & 692 & 18263 & 1260 & 12.7 & 6310 & 421 \\
+\text{HEA 400} & 390 & 300 & 159 & 1280 & 45069 & 2310 & 16.8 & 8564 & 571 \\
+\text{HEA 500} & 490 & 300 & 197.5 & 1970 & 86975 & 3550 & 21.0 & 10367 & 691 \\
+\text{HEA 600} & 590 & 300 & 226.5 & 2680 & 141208 & 4790 & 25.0 & 11271 & 751 \\
+\hline
+\end{array}$$
+
+*(Tamaños intermedios 260, 280, 320, 340, 360, 450, 550 disponibles en PDF 1, pág. 3.)*
+
+---
+
+## A.5 Perfiles HEM (Tabla 2.A1.3) <a name="a-5"></a>
+
+Serie pesada: de `HEM-100` ($h=120\ \text{mm}$, $b=106\ \text{mm}$, $A=53.2\ \text{cm}^2$, $I_x=1143\ \text{cm}^4$, $W_x=190\ \text{cm}^3$) hasta `HEM-600` ($h=620\ \text{mm}$, $b=305\ \text{mm}$, $A=363.7\ \text{cm}^2$, $I_x=237447\ \text{cm}^4$, $W_x=7660\ \text{cm}^3$). Valores completos en PDF 1, pág. 4.
+
+---
+
+## A.6 Perfiles UPN (Tabla 2.A1.4) <a name="a-6"></a>
+
+$$\begin{array}{|l|r|r|r|r|r|r|r|r|r|r|}
+\hline
+\textbf{Perfil} & h\ (\text{mm}) & b\ (\text{mm}) & A\ (\text{cm}^2) & S_x\ (\text{cm}^3) & I_x\ (\text{cm}^4) & W_x\ (\text{cm}^3) & I_y\ (\text{cm}^4) & W_y\ (\text{cm}^3) & c\ (\text{cm}) & m\ (\text{cm}) \\
+\hline
+\text{UPN 80} & 80 & 45 & 11.0 & 15.9 & 106 & 26.5 & 19.4 & 6.36 & 1.45 & 2.67 \\
+\text{UPN 100} & 100 & 50 & 13.5 & 24.5 & 206 & 41.2 & 29.3 & 8.49 & 1.55 & 2.93 \\
+\text{UPN 120} & 120 & 55 & 17.0 & 36.3 & 364 & 60.7 & 43.2 & 11.1 & 1.60 & 3.03 \\
+\text{UPN 140} & 140 & 60 & 20.4 & 51.4 & 605 & 86.4 & 62.7 & 14.8 & 1.75 & 3.37 \\
+\text{UPN 160} & 160 & 65 & 24.0 & 68.8 & 925 & 116 & 85.3 & 18.3 & 1.84 & 3.56 \\
+\text{UPN 180} & 180 & 70 & 28.0 & 89.6 & 1350 & 150 & 114 & 22.4 & 1.92 & 3.75 \\
+\text{UPN 200} & 200 & 75 & 32.2 & 114 & 1910 & 191 & 148 & 27.0 & 2.01 & 3.94 \\
+\text{UPN 220} & 220 & 80 & 37.4 & 146 & 2690 & 245 & 197 & 33.6 & 2.14 & 4.20 \\
+\text{UPN 240} & 240 & 85 & 42.3 & 179 & 3600 & 300 & 248 & 39.6 & 2.23 & 4.39 \\
+\text{UPN 260} & 260 & 90 & 48.3 & 221 & 4820 & 371 & 317 & 47.7 & 2.36 & 4.66 \\
+\text{UPN 280} & 280 & 95 & 53.3 & 266 & 6280 & 448 & 399 & 57.2 & 2.53 & 5.02 \\
+\text{UPN 300} & 300 & 100 & 58.8 & 316 & 8030 & 535 & 495 & 67.8 & 2.70 & 5.41 \\
+\hline
+\end{array}$$
+
+---
+
+## A.7 Perfiles L, LD, T, Redondos, Cuadrados y Rectangulares <a name="a-7"></a>
+
+- **Perfiles L (lados iguales, Tabla 2.A1.5, pág. 6):** desde `L 40.4` hasta `L 200.24` (incluye ejes principales inclinados $\zeta, \eta$, $I_\zeta, I_\eta, W_x, W_\eta, i_\zeta, i_\eta$).
+- **Perfiles LD (lados desiguales, Tabla 2.A1.6, págs. 7–8):** desde `L 40.25.4` hasta `L 200.150.18`.
+- **Perfiles T (Tabla 2.A1.7, pág. 8):** `T 40 5`, `T 50 6`, `T 60 7`, `T 70 8`, `T 80 9`, `T 100 11`.
+- **Redondos (Tabla 2.A1.8, pág. 9):** $\varnothing 6$ a $\varnothing 50\ \text{mm}$. Fórmulas exactas: $A = \frac{\pi d^2}{4}$, $I_x = \frac{\pi d^4}{64}$, $W_x = \frac{\pi d^3}{32}$, $i_x = \frac{d}{4}$.
+- **Cuadrados (Tabla 2.A1.9, pág. 10):** lado $d = 6$ a $50\ \text{mm}$. Fórmulas exactas: $A = d^2$, $I_x = I_z = \frac{d^4}{12}$, $W_x = \frac{d^3}{6}$, $W_z = \frac{d^3}{6\sqrt{2}}$, $i_x = \frac{d}{\sqrt{12}}$.
+- **Rectangulares (Tabla 2.A1.10, págs. 11–12):** área $A = b\cdot d$ y peso lineal $p = 0.785\cdot A\ (\text{cm}^2)\ \text{kp/m}$ (acero $\rho \approx 7850\ \text{kg/m}^3$).
+
+---
+
+## A.8 Perfiles huecos conformados en frío (Tablas 2.A2.1–2.A2.3) <a name="a-8"></a>
+
+**Condiciones geométricas (PDF 2, pág. 7):**
+- **Hueco redondo (Tabla 2.A2.1, págs. 1–2):** diámetro exterior $d$ ($40$–$200\ \text{mm}$) y espesor $e$ con $0.025d \le e \le 0.1d$.
+- **Hueco cuadrado (Tabla 2.A2.2, págs. 3–4):** lado $a$ ($40$–$170\ \text{mm}$) y espesor $e$ con $0.025a \le e \le 0.1a$, aristas redondeadas.
+- **Hueco rectangular (Tabla 2.A2.3, págs. 5–7):** lados $a > b$ ($60\times 40$ a $200\times 150\ \text{mm}$) y espesor $e$ con $0.025a \le e \le 0.1b$, aristas redondeadas.
+
+---
+
+## A.9 Erratas detectadas en los PDFs de tablas <a name="a-9"></a>
+
+- **Redondos (PDF 1, pág. 9):** $\varnothing 14$ muestra peso `1210` (es `1.210 kp/m`).
+- **UPN (PDF 1, pág. 5):** la definición dice $W_y = 2I_y:(b-c)$, cuando debe ser $W_y = I_y:(b-c)$ (los valores numéricos de la tabla sí usan $I_y/(b-c)$).
+- **Rectangulares (PDF 1, págs. 11–12):** varias filas omiten o añaden un cero en el espesor (ej.: `20×40` → `20×4`, `150×40` peso `17.1` → `47.1 kp/m`).
+- **Hueco redondo (PDF 2, pág. 2):** $\varnothing 100.5$ muestra $I_t = 238.0$ (es `338.0 cm^4 = 2I`).
+- **Hueco rectangular (PDF 2, pág. 6):** `180.140.8` muestra peso `66,45` (es `36,45 kp/m` por $0.785 \times 46.4$).
