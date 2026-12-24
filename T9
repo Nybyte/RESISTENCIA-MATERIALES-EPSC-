@@ -1,0 +1,71 @@
+# Tema 9. Combinación de esfuerzos
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Material incluido al final de las transparencias de Tema 7 (págs. 49–51, 56–62, 85–98, 110–114). *Pendiente de PDF específico de Tema 9 si existe.*
+
+## Índice
+
+- [9.1 Introducción al diseño de piezas resistentes](#9-1)
+- [9.2 Flexión compuesta](#9-2)
+- [9.3 Flexión asimétrica (esviada)](#9-3)
+- [9.4 Ejemplos resueltos (núcleo central y curva de presiones)](#9-4)
+
+---
+
+## 9.1 Introducción al diseño de piezas resistentes <a name="9-1"></a>
+
+Por el **principio de superposición** (en régimen elástico lineal y pequeños desplazamientos), las tensiones debidas a múltiples solicitaciones simultáneas se suman algebraicamente en cada punto de la sección.
+
+---
+
+## 9.2 Flexión compuesta <a name="9-2"></a>
+
+Se produce cuando actúan simultáneamente un esfuerzo axil $N$ y un momento flector $M_z$ (o equivalentemente una **carga axial excéntrica** $P$ aplicada a distancia $d$ o $e_y$ del centro de gravedad en un plano de simetría):
+
+$$F = P \qquad M = P\cdot d$$
+
+### Ley de tensiones normales (superposición axil + Navier)
+
+$$\sigma_x = (\sigma_x)_{\text{axil}} + (\sigma_x)_{\text{flexión}} = \frac{N}{A} - \frac{M_z\cdot y}{I_z}$$
+
+- La **línea neutra (LN)** ya **no** pasa por el centro de gravedad $G$, sino que se desplaza al lugar donde $\sigma_x = 0$.
+- **Sección rectangular $b\times h$ con compresión $F$ y excentricidad $e_y = e$:**
+
+$$\sigma_v = -\frac{F}{bh}\left(1 + \frac{6e}{h}\right) \qquad \sigma_{v'} = -\frac{F}{bh}\left(1 - \frac{6e}{h}\right)$$
+
+- **Condición de no tracción (regla del tercio central):**
+  - Si $e > \dfrac{h}{6}$: el eje neutro corta la sección y aparecen zonas de tracción y compresión.
+  - Si $e \le \dfrac{h}{6}$: toda la sección trabaja exclusivamente a compresión (eje neutro fuera de la sección o en el borde).
+
+---
+
+## 9.3 Flexión asimétrica (esviada) <a name="9-3"></a>
+
+Ocurre cuando el plano de solicitación / momento flector **no** coincide con ningún eje principal de inercia (o una carga axial $N_d$ actúa con doble excentricidad $e_x, e_y$):
+
+$$M_{dx} = N_d\cdot e_x \qquad M_{dy} = N_d\cdot e_y$$
+
+- En general, **el eje neutro no coincide ni es paralelo** al eje del par resultante.
+- Se resuelve descomponiendo en las dos flexiones rectas respecto a los ejes principales $(x, y)$ y superponiendo sus efectos (incluyendo el término axial $N_d/A$ si existe): la fibra neutra es una recta inclinada que corta ambos ejes.
+
+---
+
+## 9.4 Ejemplos resueltos (núcleo central y curva de presiones) <a name="9-4"></a>
+
+### Ejemplo 5 (Tema 7, págs. 85–89) — Compresión excéntrica en sección $b\times h$
+- $N = -F$, $M_z = F\cdot e$.
+- Tensiones extremas: $\sigma_v = -\dfrac{F}{bh}\left(1 + \dfrac{6e}{h}\right)$ y $\sigma_{v'} = -\dfrac{F}{bh}\left(1 - \dfrac{6e}{h}\right)$.
+- Excentricidad máxima sin tracciones: $e_{\max} = \dfrac{h}{6}$.
+
+### Ejemplo 6 (Tema 7, págs. 90–98) — Viga biapoyada con carga uniforme $p$ y compresión $F$
+- Leyes: $N = -F$, $M_z(x) = \dfrac{p}{2}x(l - x)$.
+- (a) **Curva de presiones** (posición del centro de presión):
+  $$e_y(x) = -\frac{M_z(x)}{N(x)} = \frac{p}{2F}x(l - x)$$
+  Parábola con máximo en $x = \dfrac{l}{2}$: $e_y\left(\dfrac{l}{2}\right) = \dfrac{pl^2}{8F}$.
+- (b) **Fuerza mínima sin tracciones:**
+  $$\frac{pl^2}{8F} \le \frac{h}{6} \implies F \ge \frac{3}{4}\frac{pl^2}{h}$$
+- (c) **Tensiones para $F = \dfrac{3pl^2}{4h}$:**
+  - En $x = 0$ ($M = 0$): $\sigma = -\dfrac{3pl^2}{4bh^2}$ (uniforme).
+  - En $x = \dfrac{l}{4}$ ($M = \frac{3}{32}pl^2$, $e = \frac{h}{8}$): $\sigma_v = -\dfrac{21}{16}\dfrac{pl^2}{bh^2}$, $\sigma_{v'} = -\dfrac{3}{16}\dfrac{pl^2}{bh^2}$.
+  - En $x = \dfrac{l}{2}$ ($M = \frac{pl^2}{8}$, $e = \frac{h}{6}$): $\sigma_v = -\dfrac{3}{2}\dfrac{pl^2}{bh^2}$, $\sigma_{v'} = 0$.
