@@ -1,0 +1,91 @@
+# Elasticidad y Resistencia de Materiales
+
+**Fuente:** Guía Docente (Pág. 2/8) — Fecha de actualización: `04/05/20...` (borde derecho recortado en la imagen) y transparencias de clase (EPSC).
+
+## Índice de temas
+
+- [Tema 1. Introducción a la mecánica de materiales](01_introduccion_mecanica_materiales.md) — **Completo (PDF 52 págs.)**
+  - Equilibrio estático. Sistemas de sólidos.
+- [Tema 2. Enlaces y reacciones](02_enlaces_y_reacciones.md) — **Parcial: solo 2.1 (PDF 29 págs.)**
+  - Grados de libertad *(completo)*.
+  - Enlaces externos en sistemas planos. Cálculo de reacciones externas *(pendiente)*.
+  - Enlaces internos en sistemas planos *(pendiente)*.
+  - Enlaces en sistemas espaciales. Cálculo de reacciones externas *(pendiente)*.
+  - Grados de hiperestaticidad *(pendiente)*.
+- [Tema 3. Fuerzas internas](03_fuerzas_internas.md) — **Completo (PDF 60 págs. + PDF 58 págs.)**
+  - Fuerzas internas en un elemento mecánico.
+  - Particularización a sistema plano. Esfuerzos en vigas. Criterios de signos.
+  - Leyes y diagramas de esfuerzos.
+  - Relaciones entre carga, esfuerzo cortante y momento flector.
+- [Tema 4. Estructuras articuladas](04_estructuras_articuladas.md) — **Completo (3 PDFs: 49 + 58 + 34 págs.)**
+  - Método de los elementos (entramados y mecanismos).
+  - Método de los nudos. Método de las secciones.
+  - Celosías simples/compuestas/complejas, estabilidad, tipologías y 3D.
+- [Tema 5. Sólidos deformables](05_solidos_deformables.md) — *Pendiente*
+  - Concepto de tensión en un punto. Relación entre esfuerzo y tensión.
+  - Equilibrio del paralelepípedo fundamental. Sistema de referencia: Ejes principales de inercia.
+  - Principios fundamentales del comportamiento de sólidos deformables.
+  - Relaciones entre tensión y deformación.
+  - Criterios de resistencia.
+- [Tema 6. Tracción-compresión](06_traccion_compresion.md) — **Completo (2 PDFs: 35 + 41 págs.)**
+  - Introducción.
+  - Análisis de tensiones y deformaciones.
+  - Aplicaciones a estructuras isostáticas e hiperestáticas.
+  - Deformaciones de origen térmico.
+- [Tema 7. Flexión en secciones simétricas de vigas rectas](07_flexion_secciones_simetricas.md) — **Parcial: 7.1–7.3 completos (2 PDFs: 114 + 59 págs.)**
+  - Introducción: centroide, inercia, Steiner y ejes principales *(completo)*.
+  - Flexión pura. Análisis de tensiones (Ley de Navier, $W_z$, $\eta_z$) *(completo)*.
+  - Flexión simple. Teorema del flujo cortante (Zhuravski / Collignon), cortadura y uniones *(completo)*.
+  - Análisis de deformaciones en flexión. Ecuación diferencial de la elástica *(pendiente)*.
+- [Tema 8. Torsión en secciones circulares](08_torsion_secciones_circulares.md) — **Parcial: 8.1–8.2 completos (PDF 22 págs.)**
+  - Introducción. Análisis de tensiones *(completo)*.
+  - Análisis de deformaciones *(completo)*.
+  - Transmisión de potencia *(pendiente)*.
+- [Tema 9. Combinación de esfuerzos](09_combinacion_de_esfuerzos.md) — **Parcial (extraído de PDF Tema 7)**
+  - Introducción al diseño de piezas resistentes.
+  - Flexión compuesta (superposición, núcleo central y curva de presiones).
+  - Flexión asimétrica (esviada).
+
+## Anexos
+
+- [Anexo. Tablas de perfiles comerciales y huecos](anexo_tablas_perfiles.md) — **Completo (2 PDFs: 12 + 7 págs.)**
+  - IPN, IPE, HEB, HEA, HEM, UPN, L, LD, T, redondos, cuadrados, rectangulares y huecos conformados en frío.
+
+## Exámenes
+
+- [Problemas de examen (formato 7-cal)](problemas_examen.md) — **34 ejercicios resueltos**
+  - Problema 1: Tubo AB con esfuerzos combinados (axil, flexión biaxial, torsión y cortante) *(30 min; 2,8 ptos.)*.
+  - Problema 2: Vigas rígidas ABC/CD con cable y efecto térmico *(25 min; 2,2 ptos.)*.
+  - Problema 3: Pórtico con ranuras en B y E y dimensionado de pasador S 235 a cortadura simple *(30 min; 2,2 ptos.)*.
+  - Problema 4: Viga ABCD con polea y cable, diagramas EPSC, perfil hueco `200.120.5` (S 275) y estado tensional a $h/5$ *(35 min; 2,8 ptos.)*.
+  - Problema 5: Estructura de 3 barras con contacto liso en E, perfil hueco `60.40.2` (S 235 JR) y distribución de $\sigma_x$ / eje neutro en C *(30 min; 2,5 ptos.)*.
+  - Problema 6: Máquina de gimnasio (tubo hueco S 235 JR), esfuerzos en $A^+$, tracción máx., von Mises y DCL del nudo rígido A *(40 min; 3 ptos.)*.
+  - Problema 7: Viga vertical rígida hiperestática con holgura en A y barras A, B a compresión *(20 min; 1,5 ptos.)*.
+  - Problema 8: Viga simétrica con cargas triangulares y uniforme, diagramas EPSC, `IPE 180` (S 275 JR) y estado tensional en $B^+/C^-$ ($y=+73\ \text{mm}$) *(35 min; 3 ptos.)*.
+  - Problema 9: Cigüeñal macizo ($d=20\ \text{mm}$), esfuerzos internos en H-J y estado tensional en H y J *(30 min; 2,8 ptos.)*.
+  - Problema 10: Plataforma rígida hiperestática sobre pilares de aluminio y acero con holgura central *(30 min; 2,2 ptos.)*.
+  - Problema 11: Celosía espacial (5 barras), esfuerzos axiles y perfil circular hueco `Ø 80.3` para BD *(30 min; 2,2 ptos.)*.
+  - Problema 12: Viga compuesta ABC con viga superior, diagramas EPSC, `IPE 160` (S 275) y von Mises en $B^+$ ($y=-63{,}6\ \text{mm}$) *(35 min; 2,8 ptos.)*.
+  - Problema 13: Celosía de 16 barras, barras en D con redondo `Ø 12` (S 235 JR) y alargamiento de DI *(20 min; 2 ptos.)*.
+  - Problema 14: Cartel de autopista (`Ø 200.8`, S 275 JR), DCL poste OB, sección $O^+$, máx. tensión normal y estado tensional *(40 min; 3 ptos.)*.
+  - Problema 15: Tres barras simétricas (2 Al + 1 Fe) con holgura inicial $b$ de montaje y $\varepsilon_{Fe}=0{,}002$ *(20 min; 2 ptos.)*.
+  - Problema 16: Viga Gerber (sección U invertida), diagramas EPSC, tensiones máx. en B y estado tensional en $B^-$ con axil de $-20\ \text{kN}$ *(35 min; 3 ptos.)*.
+  - Problema 17: Viga quebrada (`Ø 80.3`, S 450 J0), esfuerzos en $C^-$, estados tensionales en P y Q y giro de torsión $\theta=1{,}60^{\circ}$ *(30 min; 3 ptos.)*.
+  - Problema 18: Entramado ACD/DEB con polea en E, DCL de DEB y distribución de $\sigma$ / eje neutro en $E^+$ *(25 min; 1,8 ptos.)*.
+  - Problema 19: Placa rígida C con 2 barras inclinadas A ($60^{\circ}$) y poste B con holgura $0{,}18\ \text{mm}$ *(25 min; 1,7 ptos.)*.
+  - Problema 20: Viga de $5\ \text{m}$ con voladizo, diagramas EPSC entre A y B, `120.60.5` + chapa $60\times8$ y estado tensional en $C^-$ *(40 min; 3,5 ptos.)*.
+  - Problema 21: Árbol hueco ($d_e=30$, $e=2\ \text{mm}$) con polea y engranaje, giro $\theta_{C/S}$, sección S y comprobación de von Mises ($\sigma_{\text{lim}}=20\ \text{MPa}$).
+  - Problema 22: Celosía simétrica (7 barras), perfil cuadrado hueco `# 50.2` (S 275 JR) y deformación $\varepsilon_{AD}$ *(20 min; 1,5 ptos.)*.
+  - Problema 23: Viga rígida CD con barras A y B (defecto de $3\ \text{mm}$ en A), tensión inicial y desplazamiento en D *(30 min; 1,8 ptos.)*.
+  - Problema 24: Viga Gerber con biela a $45^{\circ}$, `IPE 100` + 2 chapas $65\times8$, diagramas EPSC y estado tensional en $x=0{,}5\ \text{m}$, $y=+15\ \text{mm}$ *(40 min; 3,5 ptos.)*.
+  - Problema 25: Eje macizo ADBE ($d=20\ \text{mm}$, S 235 JR), DSL, sección $x=400\ \text{mm}$, von Mises (NO cumple) y giro $\theta_{B/A}$ *(35 min; 3,2 ptos.)*.
+  - Problema 26: Entramado EFC/BF/ABCD ($30\times20\ \text{mm}^2$), DCL de ABCD y distribución de $\sigma$ / eje neutro en $B^-$ *(25 min; 2 ptos.)*.
+  - Problema 27: Pedal rígido AEF con cables AB (acero) y CD (aluminio), deformación $\delta_{CD}=0{,}1574\ \text{mm}$ *(20 min; 2 ptos.)*.
+  - Problema 28: Viga AD (`160.80.4`, S 275 JR) con cable BCD sin rozamiento, diagramas EPSC, máx. compresión y estado tensional en $x=2{,}8\ \text{m}$, $y=-30\ \text{mm}$ *(40 min; 3,3 ptos.)*.
+  - Problema 29: Eje hueco BCDE (`Ø 60.4`, S 275 JR) con disco E y barra AB, DSL, sección $D^-$, von Mises y giro $\theta_{D/C}$ *(35 min; 3,2 ptos.)*.
+  - Problema 30: Celosía suspendida por cables BG y CG (perfiles `# 55.2`, Tabla 2.A2.2), axil $F_{BC}=-5{,}98\ \text{kN}$ y $\varepsilon_{BC}=-6{,}95\times10^{-5}$ *(20 min; 1,8 ptos.)*.
+  - Problema 31: Barra rígida simétrica sobre dos postes de madera y muelle central sobreelevado ($20\ \text{mm}$), $F_A=F_B=-39{,}96\ \text{kN}$ *(20 min; 1,5 ptos.)*.
+  - Problema 32: Pórtico ABCDE (HEB 200 / `IPE 360`, Tabla 2.A1.2), diagramas EPSC de ABCD y estado tensional en $D^-$ ($y=0$ y $y=-149{,}5\ \text{mm}$) *(45 min; 3,5 ptos.)*.
+  - Problema 33: Árbol hueco ($d_e=30$, $e=2\ \text{mm}$) con poleas A y C, giro $\theta_{D/B}=-0{,}40^{\circ}$, sección S y máxima compresión ($-182{,}83\ \text{MPa}$, $\tau_T=5{,}19\ \text{MPa}$) *(35 min; 3,0 ptos.)*.
+  - Problema 34: Viga Gerber con apéndice vertical en E (`IPE 240`, S 235 JR, Tabla 2.A1.2), diagramas EPSC y estado tensional en $E^-$ ($\sigma_x=+57{,}82\ \text{MPa}$, $\tau_{xy}=1{,}23\ \text{MPa}$) *(45 min; 3,2 ptos.)*.
+- [Preguntas de teoría de examen (formato 7-cal)](teoria_examen.md) — **13 preguntas resueltas** (3 exámenes proyectados: A, B y C).
