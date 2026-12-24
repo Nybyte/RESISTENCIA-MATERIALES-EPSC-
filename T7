@@ -1,0 +1,185 @@
+# Tema 7. Flexión en secciones simétricas de vigas rectas
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 7 — Flexión y geometría de secciones (114 págs.: 7.1–7.2 + intro Tema 9) y Cortante / Teorema de Collignon y uniones (59 págs.: 7.3).
+
+## Índice
+
+- [7.1 Introducción: centroide, inercia y ejes principales](#7-1)
+- [7.2 Flexión pura. Análisis de tensiones (Ley de Navier)](#7-2)
+- [7.3 Flexión simple. Flujo cortante (Zhuravski / Collignon) y cortadura](#7-3)
+- [7.4 Análisis de deformaciones en flexión. Ecuación diferencial de la elástica](#7-4)
+- [7.5 Ejemplos resueltos y erratas detectadas](#7-5)
+
+---
+
+## 7.1 Introducción: centroide, inercia y ejes principales <a name="7-1"></a>
+
+### Centroide (centro de gravedad) y momento estático
+
+$$\bar{y} = \frac{\int_A y\,dA}{\int_A dA} \qquad \bar{y}\cdot A_{\text{Total}} = \int_A y\,dA$$
+
+Para una sección compuesta por áreas simples $A_i$ (restando huecos):
+
+$$\bar{y} = \frac{\sum \bar{y}_{G_i} A_i}{\sum A_i} \qquad \text{(con hueco: } \bar{y} = \frac{\bar{y}_{G1}A_1 - \bar{y}_{G2}A_2}{A_1 - A_2}\text{)}$$
+
+### Momento de inercia y teorema de Steiner
+
+$$I_z = \int_A y^2\,dA \qquad I_y = \int_A z^2\,dA \qquad P_{yz} = \int_A yz\,dA$$
+
+**Teorema de Steiner (ejes paralelos):**
+
+$$I_z = I_{z,G_i} + A_i\cdot d_i^2$$
+
+- Rectángulo de base $b$ y altura $h$: $I_z = \dfrac{bh^3}{12}$.
+
+### Ejes principales de inercia
+
+- Son **dos** ejes perpendiculares entre sí que pasan por $G$: uno presenta momento de inercia **máximo** y el otro **mínimo**.
+- El **producto de inercia** respecto a ellos es nulo: $P_{yz} = \int_A yz\,dA = 0$.
+- **Propiedad clave:** si la sección tiene un **eje de simetría**, dicho eje es principal de inercia (eje $y$), y el eje perpendicular por $G$ (eje $z$) también lo es.
+
+---
+
+## 7.2 Flexión pura. Análisis de tensiones (Ley de Navier) <a name="7-2"></a>
+
+**Restricciones del planteamiento (flexión recta):** viga recta, sección con al menos un eje de simetría y cargas contenidas en el plano de simetría (plano de flexión).
+
+**Hipótesis de Bernoulli:** las secciones planas perpendiculares al eje antes de la deformación permanecen planas y perpendiculares al eje deformado.
+
+### Deformación, curvatura y posición del eje neutro
+
+Para un radio de curvatura $\rho$ de la línea neutra (LN):
+
+$$\varepsilon_x = -\frac{y}{\rho} \qquad \sigma_x = E\varepsilon_x = -E\frac{y}{\rho}$$
+
+Del equilibrio axial ($N = 0$):
+
+$$\int_A \sigma_x\,dA = -\frac{E}{\rho}\int_A y\,dA = 0 \implies \textbf{el eje neutro pasa por el centro de gravedad } G$$
+
+Del equilibrio de momentos ($M_{\psi z} = \int_A -\sigma_x y\,dA$):
+
+$$M_{\psi z} = \frac{E}{\rho}\int_A y^2\,dA = \frac{E}{\rho}I_z \implies \frac{1}{\rho} = \frac{M_{\psi z}}{EI_z}$$
+
+*(Con el criterio de signo del plano de flexión de las págs. 36–39, $\frac{1}{\rho} = -\frac{M_{\psi z}}{EI_z}$ y $\sigma_x = -\frac{M_{\psi z}\cdot y}{I_z}$, de modo que para $M_{\psi z} > 0$ las fibras con $y > 0$ quedan comprimidas, $\sigma_x < 0$, y las con $y < 0$ traccionadas, $\sigma_x > 0$.)*
+
+### Ley de Navier
+
+$$\sigma_x = -\frac{M_{\psi z}\cdot y}{I_z}$$
+
+*(El término $E I_z$ se denomina **rigidez a flexión**.)*
+
+### Módulo resistente y rendimiento geométrico
+
+$$W_z = \frac{I_z}{|y|_{\max}} \qquad \sigma_{\max} = \frac{M_z}{W_z} \implies W_z \ge \frac{M_z}{\sigma_{\text{adm}}}$$
+
+- Módulo resistente óptimo teórico (todo el material concentrado en las fibras extremas $\pm h/2$):
+
+$$W_z^{\text{óptimo}} = \frac{A\cdot h}{2}$$
+
+- **Rendimiento geométrico:**
+
+$$W_z = \eta_z\,W_z^{\text{óptimo}} = \eta_z\frac{Ah}{2} \qquad (0 \le \eta_z < 1)$$
+
+- Para una sección rectangular $b\times h$: $W_z = \dfrac{bh^2}{6}$ y $\eta_z = \dfrac{1}{3}$.
+- A igual área transversal, resulta más eficaz la sección de **mayor canto** y con el material alejado del eje neutro (perfiles en I / H).
+
+---
+
+## 7.3 Flexión simple. Flujo cortante (Zhuravski / Collignon) y cortadura <a name="7-3"></a>
+
+### Teorema de Cauchy
+
+En un punto de un sólido en equilibrio, las tensiones tangenciales en caras perpendiculares son iguales en módulo: $\tau_{xy} = \tau_{yx}$. Por eso la existencia de cortante vertical implica la existencia de cortante horizontal longitudinal (origen del agrietamiento longitudinal en vigas de madera).
+
+### Fórmula de Zhuravski / Collignon y flujo cortante
+
+Isolando una porción diferencial de longitud $dx$ y área $A_1$ situada por debajo (o encima) del corte de ancho $b$:
+
+$$F = \frac{dM_{\psi z}}{I_z}\int_{A_1} y\,dA = \frac{dM_{\psi z}}{I_z}S_z^{A_1}$$
+
+Igualando a la fuerza cortante longitudinal $\tau_{yx}\cdot dx\cdot b$:
+
+$$\text{Flujo cortante: } q = \tau_{yx}\cdot b = \frac{V_y\cdot S_z^{A_1}}{I_z}$$
+
+$$\tau_{yx} = \frac{V_y\cdot S_z^{A_1}}{I_z\cdot b}$$
+
+donde $S_z^{A_1} = \int_{A_1} y\,dA = A_1\cdot \bar{y}_1$ es el momento estático de la parte separada respecto al eje neutro $z$.
+
+*(Propiedad: $S_z^{\text{sección completa}} = S_z^{A_1} + S_z^{A_2} = 0$, por lo que se obtiene el mismo valor tomando la parte superior o la inferior.)*
+
+- **Hipótesis de distribución:** $\tau$ se supone constante en el ancho $b$. Si $b > h$, hay concentración de tensiones en los bordes.
+- **Sección rectangular:** distribución **parabólica**, nula en extremos y máxima en la línea neutra ($\tau_{\max} = \frac{3}{2}\frac{V}{A}$).
+- **Perfiles en I (doble T):**
+  - **Casi todo el esfuerzo cortante** es absorbido por el **alma** de la viga.
+  - **Casi todo el momento flector** es absorbido por las **alas** de la viga.
+
+### Teoría elemental de la cortadura (roblones, tornillos y pasadores)
+
+Suponiendo distribución uniforme sobre la sección circular de radio $R$ ($A = \pi R^2$):
+
+$$\tau = \frac{V}{\pi R^2}\quad (\text{cortadura simple, } n=1) \qquad \tau = \frac{V}{2\pi R^2}\quad (\text{cortadura doble, } n=2)$$
+
+**Criterio de Von Mises:**
+
+$$\sigma_{\text{comparación}} = \sqrt{\sigma^2 + 3\tau^2} \le f_y$$
+
+Para cortadura pura ($\sigma = 0$):
+
+$$\tau_{\text{adm}} = \frac{f_y}{\sqrt{3}}$$
+
+**Uniones metálicas (págs. 38–59):**
+- **Unión articulada:** se conecta solo parte del alma (altura $< \frac{2}{3}h$).
+- **Unión rígida:** se conectan alas y alma para transmitir también el momento flector.
+- Otros detalles constructivos ilustrados: zona de aplastamiento en tornillos/roblones, placa-base, viga-columna, viga-viga, empalmes, riostras / cruz de San Andrés, cartelas en celosía.
+
+---
+
+## 7.4 Análisis de deformaciones en flexión. Ecuación diferencial de la elástica <a name="7-4"></a>
+
+*(Pendiente de transparencias específicas — en el PDF recibido solo se define la curvatura $\frac{1}{\rho} = \frac{M}{EI_z}$ y el concepto de línea elástica o deformada.)*
+
+---
+
+## 7.5 Ejemplos resueltos y erratas detectadas <a name="7-5"></a>
+
+### Ejemplo 1 — Sección en T a flexión pura (págs. 63–73)
+- Datos: $h = 30\ \text{cm}$, espesor $e = 1\ \text{cm}$, $\sigma_{\max}^c = 100\ \text{MPa}$ (sup.), $\sigma_{\max}^t = 50\ \text{MPa}$ (inf.).
+- (a) Eje neutro: $\dfrac{100}{30 - h_2} = \dfrac{50}{h_2} \implies h_2 = 10\ \text{cm}$, $h_1 = 20\ \text{cm}$.
+- (b) Anchura $b$ ($S_z = 0$): $(20\cdot 1)(10) = (10\cdot 1)(5) + 2\left(\frac{b-1}{2}\cdot 1\right)(9.5) \implies b = 16.79\ \text{cm}$.
+- (c) Inercia: $I_z = 3000 + 2(713.18) = 4426.36\ \text{cm}^4 = 4.42636\times 10^{-5}\ \text{m}^4$.
+  - Momento flector: $M_z = \dfrac{100\times 10^6 \cdot 4.42636\times 10^{-5}}{0.20} = 22.13\ \text{kN}\cdot\text{m}$ *(errata pág. 72: unidad escrita `N` en lugar de `N·m`)*.
+- (d) Con $\sigma_{\text{adm}} = 250\ \text{MPa}$:
+  - **¡Errata grave en pág. 73!** La diapositiva calcula `22,13 kN·m` y `55,32 kN·m` (valores correspondientes a `100 MPa`, **no** a `250 MPa`).
+  - Valores correctos para $\sigma_{\text{adm}} = 250\ \text{MPa}$: compresión $M_z \le \mathbf{55.33\ \text{kN}\cdot\text{m}}$, tracción $M_z \le 110.66\ \text{kN}\cdot\text{m} \implies M_{\max} = \mathbf{55.33\ \text{kN}\cdot\text{m}}$.
+
+### Ejemplo 2 — Rectángulo $b\times h$ en sus dos ejes (págs. 74–76)
+- $W_z = \frac{1}{6}bh^2$, $\eta_z = \frac{1}{3}$; $W_y = \frac{1}{6}hb^2$, $\eta_y = \frac{1}{3}$; $\dfrac{M_z^{\max}}{M_y^{\max}} = \dfrac{h}{b}$.
+- *(Errata pág. 76: escribe $M_z^{\max}$, $I_z$, $y = \pm b/2$ en el texto cuando corresponde a $M_y^{\max}$, $I_y$, $z = \pm b/2$.)*
+
+### Ejemplo 3 — Perfil en I asimétrico (págs. 77–80)
+- Ala sup. $8\times 1$, alma $1\times 9$, ala inf. $12\times 2\ \text{cm}$ ($A = 41\ \text{cm}^2$).
+- $y'_G = 4.25\ \text{cm}$, $z'_G = 6\ \text{cm}$, $I_y = 331.42\ \text{cm}^4$, $I_z = 788.98\ \text{cm}^4$.
+- $W_y = 55.24\ \text{cm}^3$ ($\eta_y = 0.225$), $W_z = 101.80\ \text{cm}^3$ ($\eta_z = 0.414$).
+
+### Ejemplo 4 — Dos rectángulos superpuestos (págs. 81–84)
+- Solidaria ($b\times 2h$): $W_z^a = \dfrac{2bh^2}{3}$.
+- Independiente (dos $b\times h$): $W_z^b = 2\cdot\dfrac{bh^2}{6} = \dfrac{bh^2}{3}$.
+- Capacidad resistente: $M_a^{\max} = 2\,M_b^{\max}$.
+
+### Ejemplo 5 — Viga de $12\ \text{m}$ con sección U invertida (págs. 103–114)
+- Sección: exterior $80\times 60\ \text{mm}$, hueco $60\times 50\ \text{mm}$, área neta $A = 1800\ \text{mm}^2 = 0.0018\ \text{m}^2$.
+- Centroide desde la base: $\bar{y} = 38.33\ \text{mm}$ ($y_{\max,\text{comp}} = +21.67\ \text{mm}$, $y_{\max,\text{trac}} = -38.33\ \text{mm}$).
+- Inercia exacta: $I_z = [1773.33 - 1158.33]\times 10^3 = \mathbf{615\times 10^3\ \text{mm}^4 = 61.5\ \text{cm}^4}$.
+- Para $M_{\psi z} = +4900\ \text{N}\cdot\text{m}$ ($4.9\times 10^6\ \text{N}\cdot\text{mm}$):
+  - **Compresión máxima (fibra superior):** $\sigma_c = -\dfrac{4.9\times 10^6 \cdot 21.67}{615\times 10^3} = \mathbf{-172.66\ \text{MPa}}$.
+  - **Tracción máxima (fibra inferior):** $\sigma_t = +\dfrac{4.9\times 10^6 \cdot 38.33}{615\times 10^3} = \mathbf{+305.36\ \text{MPa}}$.
+- **Erratas graves en págs. 106–114:**
+  - Pág. 106–109 omite el factor $10^3$ escribiendo $I_z = 615\ \text{mm}^4$ (debe ser $615\times 10^3\ \text{mm}^4$).
+  - Pág. 109 muestra $\sigma_c = \mathbf{-92.98\ \text{N/mm}^2}$ por error de cálculo (el valor exacto lineal es **$-172.66\ \text{N/mm}^2$**).
+  - Pág. 112 escribe `A = 0,018 m²` (es `0,0018 m²`) y asigna signo negativo `-0,055 N/mm²` al axil $N = +100\ \text{N}$ (debe ser **$+0.0556\ \text{N/mm}^2$**, de tracción, que **sube** la línea neutra; solo baja si $N$ es compresión).
+
+### Erratas adicionales en PDF de Cortante (7.3)
+- Pág. 23: escribe $V_y = \frac{dM_{\psi z}}{dx}$ (magnitud) para obtener $\tau_{yx} = \frac{V_y S_z^{A1}}{I_z b}$.
+- Pág. 26: escribe $S_z^{A1} + S_z^{A1} = 0$ en lugar de $S_z^{A1} + S_z^{A2} = 0$.
