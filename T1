@@ -1,0 +1,154 @@
+# Tema 1. Introducción a la mecánica de materiales
+
+[Volver al índice](00_indice.md)
+
+**Fuente:** Transparencias Tema 1 (52 págs.)
+
+## Índice
+
+- [1.1 Generalidades y modelos de sólido](#1-1)
+- [1.2 Sistemas de fuerzas equivalentes](#1-2)
+- [1.3 Equilibrio estático del sólido rígido](#1-3)
+- [1.4 Sistemas de sólidos: estructuras y mecanismos](#1-4)
+- [1.5 Principio de acción y reacción y rozamiento](#1-5)
+- [1.6 Tipos de fuerzas y sistemas de fuerzas](#1-6)
+- [1.7 Esquema general de la Resistencia de Materiales](#1-7)
+- [1.8 Ejercicios propuestos en las transparencias](#1-8)
+
+---
+
+## 1.1 Generalidades y modelos de sólido <a name="1-1"></a>
+
+**Objetivo de la Mecánica de Materiales:** proporcionar herramientas para el análisis y diseño de máquinas y estructuras frente a las cargas aplicadas, estudiando:
+- **Resistencia:** determinación de tensiones internas (tensiones de trabajo menores que la resistencia última del material, con un margen de seguridad).
+- **Rigidez:** determinación de las deformaciones (la estática del sólido rígido no basta cuando las deformaciones condicionan la idoneidad).
+
+**Hipótesis simplificadoras (principio de linealidad entre acción y respuesta):**
+- Comportamiento **elástico** del material.
+- Movimientos **pequeños**.
+
+**Clasificación de modelos y ramas de la mecánica:**
+
+$$\begin{array}{|l|l|}
+\hline
+\textbf{Concepto} & \textbf{Definición} \\
+\hline
+\text{Punto material} & \text{Toda la masa concentrada en un punto} \\
+\text{Sólido rígido} & \text{Distancias internas constantes } (\triangle ABC = \triangle A'B'C') \\
+\text{Sólido deformable} & \text{Cambia su forma bajo cargas } (\triangle ABC \neq \triangle A'B'C') \\
+\hline
+\text{Estática} & \text{No se mueve (simplificación: } \vec{a} = \vec{0}\text{)} \\
+\text{Cinemática} & \text{Descripción del movimiento (cómo se mueve)} \\
+\text{Dinámica} & \text{Causas del movimiento (por qué se mueve)} \\
+\hline
+\end{array}$$
+
+---
+
+## 1.2 Sistemas de fuerzas equivalentes <a name="1-2"></a>
+
+Objetivo: sustituir un sistema de fuerzas por otro equivalente más simple sobre un sólido rígido.
+
+1. **Principio de transmisibilidad (vector deslizante):** el efecto externo de una fuerza $\vec{F}$ sobre un sólido rígido no cambia si se desliza a lo largo de su línea de acción ($\vec{F} = \vec{F}'$).
+2. **Descomposición de una fuerza en un sistema fuerza-par en $O$:** cualquier fuerza $\vec{F}$ aplicada en $A$ puede trasladarse a un punto arbitrario $O$ añadiendo el momento de par respecto a $O$:
+
+$$\vec{M}_O = \vec{r}_{OA} \times \vec{F}$$
+
+3. **Reducción de un sistema de fuerzas en $O$:** todo sistema $\{\vec{F}_i\}$ aplicado en puntos $A_i$ equivale a una fuerza resultante $\vec{R}$ y un momento resultante $\vec{M}_O^R$ aplicados en $O$:
+
+$$\vec{R} = \sum \vec{F}_i$$
+$$\vec{M}_O^R = \sum \vec{M}_{O,i} = \sum (\vec{r}_i \times \vec{F}_i)$$
+
+*(Nota: la reducción respecto a $O$ conserva el efecto externo sobre el sólido rígido; el par resultante depende del punto elegido.)*
+
+---
+
+## 1.3 Equilibrio estático del sólido rígido <a name="1-3"></a>
+
+**Condiciones generales en el espacio (3D):**
+
+$$\sum \vec{F} = \vec{0} \implies \begin{cases} \sum F_x = 0 \\ \sum F_y = 0 \\ \sum F_z = 0 \end{cases}$$
+$$\sum \vec{M}_P^F = \vec{0} \implies \begin{cases} \sum M_x = 0 \\ \sum M_y = 0 \\ \sum M_z = 0 \end{cases}$$
+
+**Particularización a sistemas planos (2D):**
+
+$$\sum F_x = 0 \qquad \sum F_y = 0 \qquad \sum M_P = 0$$
+
+**Equilibrio de una partícula (sistema de fuerzas concurrentes en $O$):**
+
+$$\vec{R} = R_x\vec{i} + R_y\vec{j} + R_z\vec{k} = \sum \vec{F} = \vec{0} \implies \begin{cases} R_x = \sum F_x = 0 \\ R_y = \sum F_y = 0 \\ R_z = \sum F_z = 0 \end{cases}$$
+
+---
+
+## 1.4 Sistemas de sólidos: estructuras y mecanismos <a name="1-4"></a>
+
+- **Estructura:** conjunto de sólidos conectados diseñado para soportar cargas estacionarias o móviles **sin moverse** (ej.: cerchas, pórticos, puentes, torres de alta tensión).
+- **Mecanismo (máquina):** conjunto de sólidos conectados diseñado para transmitir o transformar cargas; generalmente tiene **piezas móviles** (ej.: excavadora, brazo robótico, caja de engranajes, gato mecánico).
+
+**Tipos de fuerzas en un sistema de sólidos:**
+1. Fuerzas externas directamente aplicadas (**cargas**).
+2. Fuerzas externas ejercidas por los **soportes** (reacciones).
+3. Fuerzas **internas** que unen unos sólidos con otros (se anulan al aislar el sistema completo no deformable).
+
+**Diagrama de Sólido Libre (D.S.L.):** aislar el sólido o sistema y representar todas las fuerzas externas (cargas + reacciones) con sus cotas. Las ecuaciones globales solo se aplican a las fuerzas externas en un sistema no deformable:
+
+$$\sum \vec{F}_{\text{externas}} = \vec{0} \qquad \sum \vec{M}_P^{F_{\text{externas}}} = \vec{0}$$
+
+---
+
+## 1.5 Principio de acción y reacción y rozamiento <a name="1-5"></a>
+
+- **3.ª Ley de Newton:** las fuerzas nunca se presentan aisladas sino de dos en dos. Toda acción engendra una reacción de igual magnitud, misma dirección y sentido contrario ($\vec{F} = -\vec{F}'$).
+  - Ejemplo en contactos entre sólidos (cilindros $A$ y $B$ en apoyo inclinado $30^{\circ}$, peso $2943\ \text{N}$, radio $0.35\ \text{m}$): la fuerza de contacto $\vec{R}$ sobre $A$ y sobre $B$ tiene igual módulo y sentido opuesto.
+- **Fuerza de rozamiento:**
+
+$$F_{\text{Rozamiento}} = \mu \cdot N_{\text{fuerza normal}}$$
+
+---
+
+## 1.6 Tipos de fuerzas y sistemas de fuerzas <a name="1-6"></a>
+
+**Por su distribución:**
+- **Fuerzas de contacto (concentradas):** aplicadas en una zona muy pequeña (ej.: rueda sobre carril, apoyo de cables concurrentes en un mástil, pasador de cilindro hidráulico).
+- **Fuerzas distribuidas:** actúan a lo largo de una longitud, superficie o volumen (peso propio, nieve sobre cubierta, presión hidrostática $w_B = 150.1\ \text{kN/m}$, empuje de tierras, viento).
+- **Centro de gravedad ($G$):** punto donde se aplica la resultante del peso del sólido:
+
+$$W = \int dW$$
+
+Para una placa contenida en el plano $xy$, las coordenadas del centro de gravedad son $(\bar{x}, \bar{y})$.
+
+**Estrategia de identificación de sistemas de fuerzas:**
+
+$$\begin{array}{|l|l|}
+\hline
+\textbf{Sistema tipo} & \textbf{Característica / Ejemplo} \\
+\hline
+\text{Fuerzas concurrentes} & \text{Sus líneas de acción cortan en un punto (cables, ganchos)} \\
+\text{Fuerzas paralelas} & \text{Todas paralelas entre sí (peso, balsa, cargas sobre losa)} \\
+\text{Pares de fuerzas} & \text{Dos fuerzas iguales, paralelas y opuestas: } M = F \cdot d \\
+\text{Otros sistemas} & \text{Combinación general (fuerza + par en 2D o 3D)} \\
+\hline
+\end{array}$$
+
+*(Ejemplos de pares en las transparencias: volante $30\ \text{N} \cdot 0.4\ \text{m} = 12\ \text{N}\cdot\text{m}$ y $40\ \text{N} \cdot 0.3\ \text{m} = 12\ \text{N}\cdot\text{m}$; engranaje $40\ \text{N} \cdot 0.6\ \text{m} = 24\ \text{N}\cdot\text{m}$; llave en boca de incendios; llave en tubería $M_1 = 150 \cdot 0.4 = 60\ \text{N}\cdot\text{m}$ y $M_2 = 125 \cdot 0.3 = 37.5\ \text{N}\cdot\text{m}$.)*
+
+---
+
+## 1.7 Esquema general de la Resistencia de Materiales <a name="1-7"></a>
+
+Cadena fundamental de relaciones bidireccionales:
+
+$$\text{Cargas Exteriores} \xleftrightarrow{\text{Ec. de equilibrio}} \text{Tensiones} \xleftrightarrow{\text{Ec. constitutivas}} \text{Deformaciones} \xleftrightarrow{\text{Ec. de compatibilidad}} \text{Desplazamientos}$$
+
+---
+
+## 1.8 Ejercicios propuestos en las transparencias <a name="1-8"></a>
+
+1. **Aro suspendido (pág. 1, 32, 44):** determinar las fuerzas que los cables ejercen sobre los puntos $A$, $B$ y $C$ de un aro de $400\ \text{N}$ para mantenerlo horizontal (radio $30\ \text{cm}$, longitud de cable $50\ \text{cm}$, ángulos $90^{\circ}$ y $120^{\circ}$).
+2. **Panel levantado por tres operarios (pág. 1):** placa homogénea de $4\ \text{ft} \times 8\ \text{ft}$ y peso $100\ \text{lb}$; estimar la fuerza vertical ejercida por cada operario ($A$, $B$ y $C$).
+3. **Viga $OA$ en el espacio (pág. 1):** anclada en $O$, longitud $6\ \text{m}$, carga $L = 1.5\ \text{kN}$ a $x = 4\ \text{m}$ de $O$; hallar las tensiones en los cables $AB$ y $CD$.
+4. **Silla plegable con carga (pág. 25):** fuerzas equivalentes $28\ \text{N}$, $84\ \text{N}$, $24\ \text{N}$ y reacciones en $A$ y $B$.
+5. **Viga con cargas inclinadas y par (pág. 47):** cargas de $30\ \text{kN}$ a $30^{\circ}$ de la vertical, $26\ \text{kN}$ con pendiente $5:12:13$, y par de $45\ \text{kN}\cdot\text{m}$.
+6. **Viga con polea y cable (pág. 52):** comparar dos configuraciones con carga distribuida $2\ \text{kN/m}$ y masa suspendida $12\ \text{kN}$:
+   - Caso 1: cable anclado al poste vertical perteneciente a la propia viga (fuerza **interna** al sistema viga+poste; no genera reacción externa horizontal).
+   - Caso 2: cable anclado a un soporte fijo externo en la pared (fuerza **externa**; modifica las reacciones en los apoyos).
