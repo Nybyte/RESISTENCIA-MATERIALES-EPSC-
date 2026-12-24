@@ -1,0 +1,1274 @@
+# Teoría Exám.
+Resis. Mat.
+(EPSC Córdoba)
+## Índice
+[Pregunta 1](#1)
+[Pregunta 2](#2)
+[Pregunta 3](#3)
+[Pregunta 4](#4)
+[Pregunta 5](#5)
+[Pregunta 6](#6)
+[Pregunta 7](#7)
+[Pregunta 8](#8)
+[Pregunta 9](#9)
+[Pregunta 10](#10)
+[Pregunta 11](#11)
+[Pregunta 12](#12)
+[Pregunta 13](#13)
+---
+## Pregunta 1 <a name="1"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero)*
+**Enunciado:**
+1. ($2\ \text{ptos.}$)
+Deducir
+justificadamente
+las relaciones
+entre esfuerzo
+axil, tensión y
+deformación,
+indicando de
+manera expresa
+las hipótesis o
+principios
+básicos de la
+Resistencia de
+Materiales
+utilizados en el
+desarrollo.
+**Respuesta:**
+1. Hipótesis y
+principios:
+- Sólido
+continuo,
+homogéneo e
+isótropo.
+- Material
+elástico lineal
+(ley de Hooke:
+$\sigma=E\varepsilon$).
+- Pequeñas
+deformaciones y
+desplazamientos
+(se equilibra en
+geometría sin
+deformar).
+- Principio de
+Saint-Venant:
+lejos de cargas
+y apoyos, la
+tensión solo
+depende de la
+resultante $N$,
+no de su modo de
+aplicación.
+- Hipótesis de
+secciones planas
+(Bernoulli): las
+secciones planas
+y normales al
+eje siguen
+planas y
+normales tras
+deformarse.
+2. Deducción de
+tensión normal:
+Sea una barra
+prismática de
+longitud inicial
+$L$ y área $A$,
+con axil $N$
+centrado.
+Por secciones
+planas, toda
+fibra se alarga
+igual:
+$$\varepsilon=\frac{\Delta L}{L}=\text{cte}$$
+Por ley de Hooke
+(material
+homogéneo):
+$$\sigma=E\varepsilon=\text{cte}$$
+Por equivalencia
+estática en la
+sección:
+$$N=\int_A \sigma\,dA=\sigma\int_A dA$$
+$$N=\sigma\cdot A$$
+$$\sigma=\frac{N}{A}$$
+(Tracción si
+$N>0$; compres.
+si $N<0$.)
+3. Relación con
+la deformación:
+Sustituyendo
+$\sigma=E\varepsilon$ y
+$\varepsilon=\Delta L/L$:
+$$\frac{N}{A}=E\frac{\Delta L}{L}$$
+$$\Delta L=\frac{N\,L}{E\,A}$$
+Si $N$, $E$ o $A$
+varían con $x$:
+$$\Delta L=\int_0^L\frac{N(x)}{E(x)\,A(x)}\,dx$$
+Deformación
+transversal
+(Poisson $\nu$):
+$$\varepsilon_{\text{trans}}=-\nu\,\varepsilon_{\text{long}}$$
+---
+## Pregunta 2 <a name="2"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero)*
+**Enunciado:**
+2. ($1{,}5\ \text{ptos.}$)
+En el sistema de
+la figura se
+pide, con las
+justificaciones
+adecuadas:
+a) Justificar si
+sería correcto
+considerar el
+sistema formado
+por tres barras
+unidas por dos
+bielas como
+enlaces internos
+y unido al
+exterior por dos
+apoyos fijos y
+una biela.
+b) ¿Cuántos
+posibles
+movimientos
+relativos
+existen?
+c) ¿Cuántas
+ecuaciones de
+equilibrio son
+linealmente
+independientes?
+d) ¿Cuántos
+parámetros de
+reacciones
+internas y
+externas hay que
+determinar?
+*(Esquema:
+balanza plana de
+3 barras `AB`,
+`CD-S` y
+`DE-EFG-GB`,
+apoyos fijos `A`
+y `C`, pasadores
+`B` y `D`, biela
+vertical `FH`.)*
+[\begin{tikzpicture}[scale=0.65]
+\draw[thick] (0,0) -- (2.8,0);
+\draw[thick] (0,1.2) -- (5.2,1.2);
+\draw[thick] (0.8,1.2) -- (0.8,2.4) -- (2.8,2.4) -- (2.8,0);
+\draw[thick,blue] (2.1,2.4) -- (2.1,3.2);
+\fill (0,0) circle (0.1) node[left] {$A$};
+\fill (0,1.2) circle (0.1) node[left] {$C$};
+\fill (0.8,1.2) circle (0.1) node[below] {$D$};
+\fill (2.8,0) circle (0.1) node[right] {$B$};
+\fill (2.1,2.4) circle (0.09) node[below left] {$F$};
+\fill (2.1,3.2) circle (0.1) node[above] {$H$};
+\draw[dashed] (0,-0.4) -- (0,1.6);
+\draw[dashed] (1.6,3.2) -- (2.6,3.2);
+\node[above] at (0.8,2.4) {$E$};
+\node[right] at (2.8,2.4) {$G$};
+\node[below] at (4.4,1.2) {$S$};
+\end{tikzpicture}]
+**Respuesta:**
+a) **NO** es
+correcto en lo
+referente a los
+enlaces
+internos.
+- Sí hay $3$
+barras rígidas:
+`AB`, `CD-S` y
+`DE-EFG-GB`.
+- Sí está unido
+al exterior por
+$2$ apoyos fijos
+(`A` y `C`) y
+$1$ biela (`FH`).
+- Pero en `B` y
+`D` los enlaces
+internos son
+**articulaciones
+(pasadores)**,
+no bielas.
+Una articulación
+impide $2$
+movimientos
+relativos ($x,y$)
+y aporta $2$
+incógnitas; una
+biela solo
+impide $1$ y
+aporta $1$.
+b) Movimientos
+relativos:
+- Sin enlazar
+($n=3$ barras):
+$$3n=3\cdot3=9$$
+- Coacciones
+externas ($c_e$):
+$2$ apoyos fijos
+($2\cdot2=4$) y
+$1$ biela (`FH`,
+$1$):
+$$c_e=4+1=5$$
+- Coacciones
+internas ($c_i$):
+$2$ pasadores
+(`B` y `D`):
+$$c_i=2\cdot2=4$$
+- Grados de
+libertad
+totales:
+$$GDL=9-(5+4)=0$$
+(No hay
+movimientos
+posibles: el
+sistema es
+**isostático**.)
+*(Entre barras,
+antes de fijar
+el exterior, los
+$2$ pasadores
+permiten $2$
+giros relativos,
+bloqueados por
+`A`, `C` y
+`FH`.)*
+c) Ecuaciones de
+equilibrio:
+Por cada barra
+en el plano hay
+$3$ ($\sum F_x$,
+$\sum F_y$,
+$\sum M$):
+$$N_{\text{ec}}=3n=9$$
+d) Parámetros
+incógnita:
+- Externos:
+$$c_e=5\ (A_x,A_y,C_x,C_y,F_{FH})$$
+- Internos:
+$$c_i=4\ (B_x,B_y,D_x,D_y)$$
+- Total:
+$$N_{\text{inc}}=5+4=9$$
+---
+## Pregunta 3 <a name="3"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero)*
+**Enunciado:**
+3. ($1\ \text{pto.}$)
+Explicar
+detalladamente
+qué se obtiene
+con la fórmula:
+$$\tau=\frac{M_t\cdot r}{I_o}$$
+y el significado
+de cada una de
+sus magnitudes.
+Con dos perfiles
+del mismo
+material, uno
+circular macizo
+y otro hueco,
+**con el mismo
+área**,
+justificar cuál
+es la elección
+más adecuada.
+**Respuesta:**
+1. Qué se
+obtiene:
+La **tensión
+tangencial de
+torsión** $\tau$
+en un punto a
+radio $r$ de una
+sección circular
+(maciza o hueca)
+en torsión pura
+elástica lineal
+(fórmula de
+Coulomb).
+2. Magnitudes:
+- $\tau$: tensión
+tangencial
+($\text{MPa}$ o
+$\text{Pa}$),
+normal al radio
+y en el plano de
+la sección.
+- $M_t$: momento
+torsor interno
+($\text{N}\cdot\text{m}$ o
+$\text{N}\cdot\text{mm}$).
+- $r$: distancia
+radial desde el
+centroide al
+punto ($0\le r\le R_e$).
+- $I_o$: momento
+polar de inercia
+respecto al
+centroide
+($\text{mm}^4$ o
+$\text{m}^4$):
+$$I_{o,m}=\frac{\pi R_m^4}{2}$$
+$$I_{o,h}=\frac{\pi(R_e^4-R_i^4)}{2}$$
+3. Maciza vs
+hueca a igual
+área $A$:
+$$A=\pi R_m^2=\pi(R_e^2-R_i^2)$$
+Como $R_i>0$,
+entonces
+$R_e>R_m$.
+Comparando $I_o$:
+$$I_{o,h}=\frac{A}{2}(R_e^2+R_i^2)$$
+$$I_{o,h}=\frac{A}{2}(R_m^2+2R_i^2)$$
+$$I_{o,h}=I_{o,m}+AR_i^2>I_{o,m}$$
+Comparando el
+módulo
+resistente
+$W_t=I_o/R_e$
+(con $k=R_i/R_e$):
+$$W_{t,h}=W_{t,m}\frac{1+k^2}{\sqrt{1-k^2}}>W_{t,m}$$
+Conclusión: la
+**sección hueca
+es más
+adecuada**
+a igualdad de
+área (peso):
+1) Mayor $I_o$
+$\implies$ menor giro
+($\theta=M_tL/GI_o$),
+más rígida.
+2) Mayor $W_t$
+$\implies$ menor
+$\tau_{\max}$, más
+resistente.
+*(Cautela: no
+hacer el espesor
+tan fino que
+aparezca
+abolladura.)*
+---
+## Pregunta 4 <a name="4"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero,
+pág. 2)*
+**Enunciado:**
+4.4 En el
+sistema de
+barras de la
+Figura 4.4
+(trípode A, B, C
+bajo carga
+vertical), en
+cualquier
+sección
+transversal de
+la barra ADE no
+existirá:
+a) esfuerzo
+axil;
+b) esfuerzo
+cortante;
+c) momento
+flector;
+d) momento
+torsor.
+**Respuesta:**
+**Opción d)
+momento
+torsor.**
+Justificación:
+Al ser `ADE` una
+barra recta cuya
+dirección pasa
+por la línea de
+acción de las
+fuerzas
+aplicadas (el
+eje vertical en
+el vértice), las
+fuerzas son
+coplanarias con
+el eje de la
+barra y no
+generan brazo
+alrededor de él.
+Por tanto,
+$M_t=0$ siempre.
+*(Nota: si las
+barras fuesen
+biarticuladas
+ideales sin
+empotramiento,
+tampoco habría
+cortante ni
+flector, solo
+axil.)*
+---
+## Pregunta 5 <a name="5"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero,
+pág. 2)*
+**Enunciado:**
+5. ($2\ \text{ptos.}$)
+Indicar si son
+verdaderas o
+falsas
+justificando:
+a) Las barras de
+una armadura
+ideal solo
+soportan
+esfuerzos
+cortantes.
+b) En flexión
+pura, según la
+ley de Navier,
+el eje neutro
+pasa por el
+centroide.
+c) Las máximas
+tensiones
+normales de un
+momento flector
+ocurren en los
+puntos más
+alejados del eje
+neutro.
+d) En sección
+circular maciza
+a torsión pura,
+la distorsión
+angular es
+constante.
+**Respuesta:**
+a) **FALSO.**
+Por hipótesis de
+celosía ideal
+(barras rectas
+biarticuladas,
+cargas solo en
+nudos, sin peso
+propio), solo
+soportan
+**esfuerzo
+axil**
+($V=M=T=0$).
+b)
+**VERDADERO.**
+En flexión pura,
+$N=0$ y
+$\sigma_x=-E\kappa y$:
+$$N=\int_A\sigma_x\,dA=-E\kappa\int_A y\,dA=0$$
+$$\implies \int_A y\,dA=0$$
+Luego el eje
+neutro contiene
+al centroide $G$.
+c)
+**VERDADERO.**
+Por Navier:
+$$|\sigma_x|=\frac{|M|\,|y|}{I}$$
+Al ser lineal en
+$|y|$, el máximo
+se alcanza en
+las fibras más
+alejadas del eje
+neutro ($y_{\max}$).
+d) **FALSO.**
+La distorsión
+angular varía
+linealmente con
+el radio:
+$$\gamma(r)=r\,\frac{d\theta}{dz}=\frac{M_t\,r}{G\,I_o}$$
+Es nula en el
+centro ($r=0$) y
+máxima en $r=R$.
+*(Lo constante
+es
+el giro unitario
+$\theta'=M_t/GI_o$.)*
+---
+## Pregunta 6 <a name="6"></a>
+**Examen A**
+*(ex teoría MdeM
+febrero,
+pág. 2)*
+**Enunciado:**
+6. ($1{,}5\ \text{ptos.}$)
+En una viga
+horizontal se
+han encontrado
+los diagramas
+mostrados (DEC:
+$50$ en AB, baja
+lineal a $0$ en
+C y $-150$ en
+$E^-$, salta a
+$+100$ en $E^+$
+hasta F; DMF:
+$-500$ en A,
+lineal a $0$ en
+B, parábola con
+$+62{,}5$ en C,
+$0$ en D, $-500$
+en E, lineal a
+$0$ en F). Se
+pide responder
+justificada-
+mente:
+a) Separación
+entre A y B.
+b) ¿Existe carga
+distribuida
+entre A y C?
+c) ¿Existe carga
+puntual en C?
+d) ¿Es probable
+que exista un
+empotramiento en
+A?
+e) Dibuje el DSA
+del trozo AB.
+**Respuesta:**
+a) Separación
+$L_{AB}$:
+Entre A y B el
+cortante es
+constante
+($V=50\ \text{kN}$) y
+$M$ varía lineal
+de $-500$ a $0$:
+$$M_B-M_A=V_{AB}\cdot L_{AB}$$
+$$0-(-500)=50\,L_{AB}$$
+$$L_{AB}=\mathbf{10\ \text{m}}$$
+b) Carga
+distribuida
+entre A y C:
+**No en AB, sí
+en BC.**
+- En AB: $V$ es
+constante $\implies$
+$q=-dV/dx=0$.
+- En BC: $V$
+baja lineal de
+$50$ a $0$ $\implies$
+hay **carga
+uniforme hacia
+abajo**:
+$$M_C-M_B=\frac{1}{2}\cdot50\cdot L_{BC}=62{,}5$$
+$$L_{BC}=2{,}5\ \text{m}$$
+$$q=\frac{50}{2{,}5}=\mathbf{20\ \text{kN/m}}$$
+*(Además, en CE
+$L_{CE}=7{,}5\ \text{m}$ y
+en EF $L_{EF}=5\ \text{m}$,
+con salto en E
+de $+250\ \text{kN}$.)*
+c) Carga puntual
+en C:
+**NO.** El
+diagrama de
+cortante es
+**continuo** en
+C (sin salto).
+Solo cruza por
+$0$ dando un
+máximo local de
+$M=+62{,}5\ \text{kN}\cdot\text{m}$.
+d) Empotramiento
+en A:
+**SÍ, es
+probable.** En A
+coexisten
+$V_A=50\ \text{kN}\ne0$
+y $M_A=-500\ \text{kN}\cdot\text{m}\ne0$,
+lo que indica
+coacción al
+desplazamiento
+vertical y al
+giro.
+e) DSA del trozo
+AB ($L=10\ \text{m}$):
+Sin cargas
+intermedias. En
+A: $50\ \text{kN}\ (\uparrow)$
+y $500\ \text{kN}\cdot\text{m}$
+antihorario; en
+B: $50\ \text{kN}\ (\downarrow)$
+y $M_B=0$.
+[\begin{tikzpicture}[scale=0.7]
+\draw[line width=2.5pt,gray!70] (0,0) -- (5,0);
+\draw[->,red,very thick] (0,-1.1) -- (0,-0.08) node[midway,left] {$50\ \text{kN}$};
+\draw[->,red,very thick] (5,0.08) -- (5,-1.1) node[midway,right] {$50\ \text{kN}$};
+\draw[->,blue,very thick] (-0.5,0.45) arc (130:310:0.45);
+\node[above left,blue,font=\scriptsize] at (-0.3,0.45) {$500\ \text{kN}\cdot\text{m}$};
+\node[above] at (0,0.08) {$A$};
+\node[above] at (5,0.08) {$B$};
+\draw[<->] (0,-1.45) -- (5,-1.45) node[midway,below] {$10\ \text{m}$};
+\end{tikzpicture}]
+Comprobación:
+$$\sum F_y=50-50=0$$
+$$\sum M_B=500-50\cdot10=0$$
+---
+## Pregunta 7 <a name="7"></a>
+**Examen B**
+*(Examen Febrero
+completo)*
+**Enunciado:**
+2. ($2{,}5\ \text{ptos.}$)
+En un sistema
+plano formado
+por barras
+unidas mediante
+articulaciones y
+bielas:
+a) Explicar
+cuándo una biela
+es enlace
+interno y cuándo
+enlace externo.
+b) Indicar
+cuántos
+movimientos
+relativos son
+posibles.
+c) Número de
+ecuaciones de
+equilibrio
+linealmente
+independientes.
+d) Número de
+parámetros
+incógnita
+(reacciones
+internas y
+externas).
+**Respuesta:**
+a) Biela interna
+vs externa:
+- **Enlace
+interno:** une
+dos barras
+móviles del
+sistema entre
+sí. Restringe
+$1$ movimiento
+relativo (en su
+eje) y añade $1$
+incógnita
+interna (axil).
+- **Enlace
+externo:** tiene
+un extremo
+articulado a la
+bancada fija y
+el otro a una
+barra. Restringe
+$1$ GDL absoluto
+(como un rodillo
+en su eje) y
+añade $1$
+reacción
+externa.
+b) Movimientos
+relativos:
+Con $n$ barras
+en el plano:
+$3n$ GDL libres.
+- Cada apoyo
+fijo ext. ($a_e$)
+quita $2$; cada
+biela ext. ($b_e$)
+quita $1$; cada
+empotram. ($e_e$)
+quita $3$.
+- Cada
+articulación
+interna de $k$
+barras quita
+$2(k-1)$; cada
+biela int. ($b_i$)
+quita $1$.
+$$GDL=3n-(c_e+c_i)$$
+*(Si es
+isostático,
+$GDL=0$; si es
+hiperestático,
+$c_e+c_i>3n$.)*
+c) Ecuaciones de
+equilibrio:
+$3$ por cada
+barra en el
+plano:
+$$N_{\text{ec}}=3n$$
+d) Parámetros
+incógnita:
+$$N_{\text{inc}}=c_e+c_i$$
+$$c_e=2a_e+b_e+3e_e$$
+$$c_i=2\sum(k-1)+b_i$$
+(Isostático si
+$N_{\text{inc}}=3n$.)
+---
+## Pregunta 8 <a name="8"></a>
+**Examen B**
+*(Examen Febrero
+completo)*
+**Enunciado:**
+3. ($2{,}5\ \text{ptos.}$)
+Elegir la opción
+correcta y
+justificar:
+3.1 En sección
+rectangular a
+flexión simple,
+la tensión
+cortante máxima
+aparece:
+a) fibras
+extremas;
+b) eje neutro;
+c) no hay
+cortantes;
+d) solo en el
+contorno.
+3.2 En sección
+circular maciza
+a torsión pura,
+la $\tau$ es:
+a) constante;
+b) máxima en el
+centro;
+c) máxima en el
+borde;
+d) nula en el
+borde.
+3.3 Si en un
+tramo $V(x)$ es
+constante,
+entonces $M(x)$
+es:
+a) constante;
+b) lineal;
+c) parabólica;
+d) cúbica.
+**Respuesta:**
+- **3.1) b)
+sobre
+el eje neutro.**
+Por Colignon en
+sección $b\times h$:
+$$\tau(y)=\frac{3V}{2bh}\left(1-\frac{4y^2}{h^2}\right)$$
+Distribución
+parabólica: nula
+en $y=\pm h/2$ y
+máxima en $y=0$
+($\tau_{\max}=1{,}5\,V/A$).
+- **3.2) c)
+máxima en el
+borde.**
+Por Coulomb:
+$$\tau(r)=\frac{M_t\,r}{I_o}$$
+Lineal en $r$:
+nula en $r=0$ y
+máxima en $r=R$.
+- **3.3) b)
+lineal.**
+Como
+$dM/dx=V(x)=V_0$,
+al integrar:
+$$M(x)=V_0\,x+C$$
+(Función lineal;
+solo constante
+si $V_0=0$.)
+---
+## Pregunta 9 <a name="9"></a>
+**Examen B**
+*(Examen Febrero
+completo)*
+**Enunciado:**
+4. ($2{,}5\ \text{ptos.}$)
+Indicar si es
+Verdadero o
+Falso
+justificando:
+a) En flexión
+pura el eje
+neutro pasa por
+el centroide.
+b) En barra de
+armadura ideal
+hay esfuerzos
+cortantes
+significativos.
+c) Si $M(x)=0$ en
+un tramo,
+necesariamente
+$V(x)=0$ en ese
+tramo.
+d) En torsión de
+sección circular
+maciza, la
+distorsión
+angular es
+constante en el
+radio.
+e) En flexión
+simple, conocida
+$\sigma_x$ en un
+punto, se puede
+hallar $\sigma_x$ en
+cualquier otro
+(con datos
+geométricos).
+**Respuesta:**
+a)
+**VERDADERO.**
+Como $N=0$ y
+$\sigma_x=-E\kappa y$,
+$\int_A y\,dA=0$,
+luego el eje
+neutro pasa por
+$G$.
+b) **FALSO.**
+Una armadura
+ideal solo
+trabaja a
+**esfuerzo
+axil**
+($V=M=T=0$).
+c)
+**VERDADERO.**
+Como
+$V(x)=dM/dx$, si
+$M(x)\equiv0$ en
+todo un tramo,
+su derivada es
+idénticamente
+nula ($V(x)\equiv0$).
+*(En un punto
+aislado sí puede
+ser $V\ne0$.)*
+d) **FALSO.**
+$\gamma(r)=r\,\theta'$
+varía lineal con
+$r$ (cero en el
+centro, máx. en
+el borde).
+e)
+**VERDADERO.**
+(En flexión
+simple recta y
+si el punto
+conocido no está
+en el eje
+neutro,
+$y_1\ne0$):
+$$\sigma_x(y)=\sigma_x(y_1)\,\frac{y}{y_1}$$
+*(Si $y_1=0$,
+$\sigma_x=0$ no
+determina $M$.)*
+---
+## Pregunta 10 <a name="10"></a>
+**Examen C**
+*(Examen
+Completo)*
+**Enunciado:**
+1. ($2\ \text{ptos.}$)
+Obtener
+razonadamente
+los grados de
+hiperstaticidad
+externa e
+interna
+indicando lo que
+indican
+físicamente.
+¿Puede
+encontrarse el
+grado de
+hiperstaticidad
+global o total?
+¿Por qué?
+*(Figura: arco
+triarticulado de
+$j=5$ nudos,
+$b=6$ barras,
+dos apoyos fijos
+en la base.)*
+[\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) -- (0.6,1.6) -- (1.8,1.6) -- (0,0);
+\draw[thick] (3.6,0) -- (3.0,1.6) -- (1.8,1.6) -- (3.6,0);
+\foreach \p in {(0,0),(0.6,1.6),(1.8,1.6),(3.0,1.6),(3.6,0)} \fill[white,draw=black,thick] \p circle (0.09);
+\draw[->,red,thick] (-0.2,1.6) -- (0.48,1.6);
+\draw[->,red,thick] (3.0,2.4) -- (3.0,1.72);
+\node[below] at (0,0) {$A$};
+\node[above left] at (0.6,1.6) {$B$};
+\node[above] at (1.8,1.6) {$C$};
+\node[above right] at (3.0,1.6) {$D$};
+\node[below] at (3.6,0) {$E$};
+\end{tikzpicture}]
+**Respuesta:**
+Recuento:
+- Nudos: $j=5$
+(`A, B, C, D,
+E`).
+- Barras: $b=6$
+(`AB, AC, BC,
+CD,
+CE, DE`).
+- Reacciones
+externas: $r=4$
+($A_x,A_y,E_x,E_y$).
+1. Hiperstatic.
+externa ($GH_e$):
+$$GH_e=r-3=4-3=\mathbf{+1}$$
+**Significado
+físico:** sobra
+$1$ reacción
+externa respecto
+a las $3$
+necesarias para
+el equilibrio
+global del
+conjunto.
+2. Hiperstatic.
+interna ($GH_i$):
+$$GH_i=b-(2j-3)$$
+$$GH_i=6-(10-3)=\mathbf{-1}$$
+**Significado
+físico:** falta
+$1$ barra para
+ser internamente
+rígida. Son dos
+triángulos
+(`ABC` y `CDE`)
+unidos por la
+articulación `C`
+(1 giro relativo
+interno libre si
+se suelta de la
+base).
+3. Hiperstatic.
+global ($GH_T$):
+**SÍ se puede
+calcular:**
+$$GH_T=GH_e+GH_i$$
+$$GH_T=(b+r)-2j$$
+$$GH_T=(6+4)-10=\mathbf{0}$$
+**Por qué:** la
+coacción externa
+excedente
+($+1$) bloquea
+exactamente el
+giro relativo
+interno en `C`
+($-1$). Al no
+estar alineados
+`A, C, E`, el
+arco
+triarticulado es
+**globalmente
+isostático** y
+se resuelve con
+las $2j=10$
+ecuaciones de
+nudos.
+---
+## Pregunta 11 <a name="11"></a>
+**Examen C**
+*(Examen
+Completo)*
+**Enunciado:**
+2. ($2\ \text{ptos.}$)
+Explicar el
+procedimiento
+que se usa para
+dimensionar una
+viga y un pilar.
+Explicar la
+diferencia entre
+un peritaje y un
+dimensiona-
+miento.
+**Respuesta:**
+1. Dimensionado
+de una **viga**
+(predomina
+flexión):
+- Hallar cargas,
+reacciones y
+diagramas $N$,
+$V$, $M$.
+- Localizar la
+sección crítica
+($|M_{\max}|$).
+- Fijar material
+($\sigma_{\text{adm}}=f_y/\gamma_M$).
+- Exigir
+resistencia a
+flexión:
+$$W_{\text{nec}}\ge\frac{|M_{\max}|}{\sigma_{\text{adm}}}$$
+- Elegir perfil
+comercial más
+ligero con
+$W\ge W_{\text{nec}}$.
+- Comprobar:
+cortante $\tau$,
+von Mises, peso
+propio y flecha
+($f\le f_{\text{adm}}$).
+2. Dimensionado
+de un **pilar**
+(predomina
+compresión):
+- Hallar axil de
+compresión
+$|N_{\max}|$ (y
+momentos si hay
+flexo-
+compresión).
+- Fijar material
+($\sigma_{\text{adm}}, E$).
+- Pre-
+dimensionar:
+$$A_{\text{nec}}\ge\frac{|N_{\max}|}{\sigma_{\text{adm}}}$$
+- Elegir perfil
+con $A\ge A_{\text{nec}}$
+(preferible con
+inercia similar
+en ambos ejes,
+ej. HEB o tubo
+hueco).
+- Comprobar
+**pandeo**
+(Euler
+o coef. $\omega$ con
+$L_k=\beta L$ y
+$\lambda=L_k/i_{\min}$).
+Subir perfil si
+no cumple.
+3. **Peritaje vs
+dimensionado:**
+- **Dimensiona-
+miento:** se
+**desconoce** la
+sección/perfil y
+se calcula la
+mínima que
+cumple
+resistencia,
+rigidez y
+estabilidad bajo
+las cargas
+dadas.
+- **Peritaje
+(comproba-
+ción):**
+la sección **ya
+existe** y es
+conocida; se
+verifica si
+resiste las
+cargas (coef. de
+seguridad real)
+o se calcula la
+carga máxima
+admisible.
+---
+## Pregunta 12 <a name="12"></a>
+**Examen C**
+*(Examen
+Completo)*
+**Enunciado:**
+3. ($2\ \text{ptos.}$)
+Explicar
+detalladamente y
+extensamente
+cada magnitud de
+las fórmulas de
+Navier y la de
+Colignon.
+Explicar la
+distribución de
+tensiones con
+sus valores
+máximos y
+mínimos para un
+área cuadrada de
+lado $a$.
+**Respuesta:**
+1. **Navier**
+(flexión recta):
+$$\sigma_x(y)=-\frac{M_z\cdot y}{I_z}$$
+- $\sigma_x$: tensión
+normal ($\text{MPa}$),
+perpendicular a
+la sección.
+- $M_z$: momento
+flector interno
+($\text{N}\cdot\text{mm}$).
+- $y$: distancia
+del eje neutro
+(centroidal) al
+punto ($\text{mm}$).
+- $I_z$: momento
+de inercia de la
+sección respecto
+al eje neutro
+($\text{mm}^4$).
+2. **Colignon**
+(cortante):
+$$\tau_{xy}(y)=\frac{V\cdot Q(y)}{I_z\cdot b(y)}$$
+- $\tau_{xy}$: tensión
+tangencial media
+($\text{MPa}$).
+- $V$: esfuerzo
+cortante interno
+($\text{N}$).
+- $Q(y)$: momento
+estático de la
+subárea desde
+$y$ al borde
+exterior
+($\text{mm}^3$).
+- $I_z$: inercia
+total respecto
+al eje neutro
+($\text{mm}^4$).
+- $b(y)$: ancho
+en la cota $y$
+($\text{mm}$).
+3. Sección
+**cuadrada** de
+lado $a$:
+$$A=a^2,\quad I=\frac{a^4}{12},\quad W=\frac{a^3}{6}$$
+- **Normal
+(lineal):**
+$$\sigma_x(y)=-\frac{12M}{a^4}\,y$$
+En eje neutro
+($y=0$): $\sigma=0$.
+Extremos
+($y=\pm a/2$):
+$$|\sigma|_{\max}=\frac{6|M|}{a^3}$$
+- **Cortante
+(parabólica):**
+$$Q(y)=\frac{a}{2}\left(\frac{a^2}{4}-y^2\right)$$
+$$\tau(y)=\frac{3V}{2a^2}\left(1-\frac{4y^2}{a^2}\right)$$
+Mínimo en bordes
+($y=\pm a/2$):
+$$\tau_{\min}=0$$
+Máximo en eje
+neutro ($y=0$):
+$$\tau_{\max}=\frac{3V}{2a^2}=1{,}5\,\frac{V}{A}$$
+[\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,-1) rectangle (1.4,1);
+\draw[dashed] (-0.2,0) -- (5.8,0);
+\draw[thick,red] (2.8,-1) -- (2.8,1);
+\draw[red,thick,fill=red!12] (2.8,1) -- (2.0,1) -- (3.6,-1) -- (2.8,-1);
+\node[above,red,font=\scriptsize] at (2.2,1) {$-\sigma_{\max}$};
+\node[below,red,font=\scriptsize] at (3.4,-1) {$+\sigma_{\max}$};
+\draw[thick,blue] (4.6,-1) -- (4.6,1);
+\draw[blue,thick,fill=blue!12] (4.6,-1) parabola bend (5.6,0) (4.6,1);
+\node[right,blue,font=\scriptsize] at (5.6,0) {$\tau_{\max}$};
+\node[above] at (0.7,1) {$a$};
+\node[left] at (0,0) {$a$};
+\node[below] at (2.8,-1.3) {Navier};
+\node[below] at (5.0,-1.3) {Colignon};
+\end{tikzpicture}]
+---
+## Pregunta 13 <a name="13"></a>
+**Examen C**
+*(Examen
+Completo)*
+**Enunciado:**
+4. ($2\ \text{ptos.}$)
+Indicar si es
+verdadero o
+falso
+justificando:
+a) Dada una viga
+recta cuyo eje
+está en el plano
+de las fuerzas
+externas, el
+momento torsor y
+flector son
+nulos en toda
+sección.
+b) En sección
+circular las
+máximas $\tau$ de
+torsión ocurren
+en los puntos
+más alejados del
+centroide.
+c) En sección
+conocida a
+flexión pura,
+conocida $\sigma_x$ en
+un punto, se
+halla $\sigma_x$ en
+cualquier otro.
+d) En sección
+cuadrada maciza
+a flexión simple
+la $\tau$ es máxima
+en la línea
+neutra.
+**Respuesta:**
+a) **FALSO.**
+El momento
+**torsor sí es
+nulo** (fuerzas
+coplanarias con
+el eje), pero el
+**momento
+flector NO**
+tiene por qué
+ser nulo (las
+componentes
+normales al eje
+en ese plano
+producen
+flexión).
+b)
+**VERDADERO.**
+Por Coulomb
+$\tau=M_t r/I_o$:
+máxima en el
+radio exterior
+$r=R_{\text{ext}}$ (tanto
+maciza como
+hueca).
+c)
+**VERDADERO.**
+(Flexión pura
+recta, con el
+punto fuera del
+eje neutro,
+$y_1\ne0$):
+$$\sigma_x(y)=\sigma_x(y_1)\,\frac{y}{y_1}$$
+*(Si fuera
+flexión esviada,
+harían falta $2$
+puntos no
+alineados con
+$G$.)*
+d)
+**VERDADERO.**
+Con $b=a$ cte.,
+$Q(y)$ es máximo
+en $y=0$, donde
+$\tau_{\max}=3V/(2a^2)$.
